@@ -243,6 +243,37 @@
     endif
 
     comment
+      Lead jacket: rotate the tops ring so the chosen product (and colour) is piece 0, the piece the
+      hero lands on. Rotating keeps the round-robin neighbours in order.
+    endcomment
+    if hr_row == 'tops' and section.settings.lead_top != blank
+      assign hr_lead_handle = section.settings.lead_top.handle
+      assign hr_lead_colour = section.settings.lead_top_colour | strip | downcase
+      assign hr_il0 = hr_inter | split: '^^'
+      assign hr_lead_at = -1
+      for hr_rec in hr_il0
+        assign hr_f = hr_rec | split: '~~'
+        if hr_f[1] == hr_lead_handle
+          assign hr_rc = hr_f[0] | split: '#' | last | strip | downcase
+          if hr_lead_colour == blank or hr_rc == hr_lead_colour
+            assign hr_lead_at = forloop.index0
+            break
+          endif
+        endif
+      endfor
+      if hr_lead_at > 0
+        assign hr_n0 = hr_il0.size
+        assign hr_n0_idx = hr_n0 | minus: 1
+        assign hr_rot = ''
+        for hr_j in (0..hr_n0_idx)
+          assign hr_ix = hr_j | plus: hr_lead_at | modulo: hr_n0
+          assign hr_rot = hr_rot | append: hr_il0[hr_ix] | append: '^^'
+        endfor
+        assign hr_inter = hr_rot
+      endif
+    endif
+
+    comment
       fill(): lists of 2+ cycle round the ring up to 12 slots
     endcomment
     assign hr_il = hr_inter | split: '^^'
@@ -665,6 +696,18 @@
       "id": "set_product",
       "label": "Set product",
       "info": "Pick this after adding the section: presets cannot include products. Its piece-top and piece-bottom images join the top and bottom rows as one set."
+    },
+    {
+      "type": "product",
+      "id": "lead_top",
+      "label": "First jacket shown",
+      "info": "The hero lands on this jacket when the page opens. Leave empty to start with the first product in the tops collection."
+    },
+    {
+      "type": "text",
+      "id": "lead_top_colour",
+      "label": "Colour of the first jacket",
+      "info": "Must match one of its Color options, e.g. Black. Leave empty for its first colour."
     },
     {
       "type": "header",

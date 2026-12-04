@@ -264,7 +264,9 @@
         "total_label": "The look",
         "cta_label": "Add the look",
         "empty_cta_label": "Shop all",
-        "empty_cta_link": "/collections/all"
+        "empty_cta_link": "/collections/all",
+        "lead_top": "womens-high-shine-vinyl-puffer-jacket",
+        "lead_top_colour": "Black"
       }
     },
     "sale_marquee": {
