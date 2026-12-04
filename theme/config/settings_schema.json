@@ -60,9 +60,18 @@
         "label": "Play the intro",
         "default": "all_but_product",
         "options": [
-          { "value": "all_but_product", "label": "On every page load except product pages" },
-          { "value": "home_only", "label": "On the home page only" },
-          { "value": "once_per_session", "label": "Once per visit (not on product pages)" }
+          {
+            "value": "all_but_product",
+            "label": "On every page load except product pages"
+          },
+          {
+            "value": "home_only",
+            "label": "On the home page only"
+          },
+          {
+            "value": "once_per_session",
+            "label": "Once per visit (not on product pages)"
+          }
         ]
       }
     ]
@@ -87,6 +96,27 @@
         "id": "social_pinterest_link",
         "label": "Pinterest",
         "default": "https://pinterest.com"
+      }
+    ]
+  },
+  {
+    "name": "Search and shopping data",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Used in the product data Google reads for rich results and Merchant Center. Keep these in line with checkout and your exchange policy."
+      },
+      {
+        "type": "number",
+        "id": "sd_shipping_rate",
+        "label": "Delivery charge in Pakistan (store currency)",
+        "default": 250
+      },
+      {
+        "type": "number",
+        "id": "sd_return_days",
+        "label": "Exchange window (days)",
+        "default": 7
       }
     ]
   }

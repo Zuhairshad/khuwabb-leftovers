@@ -19,6 +19,23 @@
     echo shop.url | json
     echo ',"logo":'
     echo sd_logo | json
+    assign sd_links = settings.social_instagram_link | append: '|' | append: settings.social_tiktok_link | append: '|' | append: settings.social_pinterest_link | split: '|'
+    assign sd_first = true
+    for sd_l in sd_links
+      assign sd_parts = sd_l | split: '/'
+      if sd_l contains 'http' and sd_parts.size > 3
+        if sd_first
+          echo ',"sameAs":['
+          assign sd_first = false
+        else
+          echo ','
+        endif
+        echo sd_l | json
+      endif
+    endfor
+    unless sd_first
+      echo ']'
+    endunless
     echo '}'
   -%}
 </script>
@@ -35,12 +52,20 @@
 <script type="application/ld+json">
   {%- liquid
     assign sd_shop_url = shop.url | append: '/collections/all'
+    assign sd_shop_name = 'Shop'
+    for sd_c in product.collections
+      if sd_c.handle != 'all' and sd_c.handle != 'frontpage'
+        assign sd_shop_url = shop.url | append: sd_c.url
+        assign sd_shop_name = sd_c.title
+        break
+      endif
+    endfor
     echo '{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":'
     echo 'Home' | json
     echo ',"item":'
     echo shop.url | json
     echo '},{"@type":"ListItem","position":2,"name":'
-    echo 'Shop' | json
+    echo sd_shop_name | json
     echo ',"item":'
     echo sd_shop_url | json
     echo '},{"@type":"ListItem","position":3,"name":'

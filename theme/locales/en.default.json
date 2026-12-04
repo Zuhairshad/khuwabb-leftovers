@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "404": {
     "title": "Page not found",
@@ -241,15 +250,16 @@
     "exchange": "7-day exchange",
     "born_in_lahore": "Born in Lahore",
     "delivery": "Delivery across Pakistan",
-    "cash_on_delivery": "Cash on delivery"
+    "cash_on_delivery": "Cash on delivery",
+    "policies": "Store policies"
   },
   "receipts": {
     "total": "Total"
   },
   "meta": {
-    "home_tagline_html": "Women's pret & couture",
+    "home_tagline_html": "Western, gym & winter wear",
     "all_collections": "All collections",
     "page": "Page {{ number }}",
-    "default_description": "Clothes that feel like a dream you never want to wake up from. Born in Lahore."
+    "default_description": "Shop western wear, gym wear, trousers and winter jackets at Khuwabb. Cash on delivery and 7-day exchange across Pakistan."
   }
 }

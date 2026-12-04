@@ -303,6 +303,8 @@
         echo ','
       endunless
     endfor
+    assign ld_ship = settings.sd_shipping_rate | default: 250
+    assign ld_return_days = settings.sd_return_days | default: 7
     echo '],"offers":['
     for ld_v in product.variants
       assign ld_price = ld_v.price | divided_by: 100.0
@@ -318,6 +320,11 @@
       else
         echo '"https://schema.org/OutOfStock"'
       endif
+      echo ',"itemCondition":"https://schema.org/NewCondition"'
+      echo ',"shippingDetails":{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":' | append: ld_ship | append: ',"currency":'
+      echo cart.currency.iso_code | json
+      echo '},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"PK"}}'
+      echo ',"hasMerchantReturnPolicy":{"@type":"MerchantReturnPolicy","applicableCountry":"PK","returnPolicyCategory":"https://schema.org/MerchantReturnFiniteReturnWindow","merchantReturnDays":' | append: ld_return_days | append: ',"returnMethod":"https://schema.org/ReturnByMail","returnFees":"https://schema.org/ReturnFeesCustomerResponsibility","refundType":"https://schema.org/ExchangeRefund"}'
       if ld_v.sku != blank
         echo ',"sku":'
         echo ld_v.sku | json

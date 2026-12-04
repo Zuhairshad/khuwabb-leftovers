@@ -56,8 +56,8 @@
                 {%- comment -%} Help menus made before the pages existed point these two at email; use the pages as soon as they exist. {%- endcomment -%}
                 {%- if i == 2 and link.title == size_guide_title and pages['size-guide'] != blank -%}
                   {%- assign link_href = pages['size-guide'].url -%}
-                {%- elsif i == 2 and link.title == exchange_title and pages['exchange'] != blank -%}
-                  {%- assign link_href = pages['exchange'].url -%}
+                {%- elsif i == 2 and link.title == exchange_title or i == 2 and link.url contains '/pages/exchange' -%}
+                  {%- if pages['exchange'].published_at != blank -%}{%- assign link_href = pages['exchange'].url -%}{%- else -%}{%- assign link_href = exchange_mailto -%}{%- endif -%}
                 {%- endif -%}
                 <p class="footer__link"><a href="{{ link_href }}">{{ link.title }}</a></p>
               {%- endif -%}
@@ -71,7 +71,8 @@
               {%- when 2 -%}
                 {%- comment -%} The pages are created by tools/store-setup (step "pages"); until they exist, fall back to email. {%- endcomment -%}
                 <p class="footer__link"><a href="{{ pages['size-guide'].url | default: size_guide_mailto }}">{{ 'footer.size_guide' | t }}</a></p>
-                <p class="footer__link"><a href="{{ pages['exchange'].url | default: exchange_mailto }}">{{ 'footer.exchange' | t }}</a></p>
+                {%- if pages['exchange'].published_at != blank -%}{%- assign exchange_href = pages['exchange'].url -%}{%- else -%}{%- assign exchange_href = exchange_mailto -%}{%- endif -%}
+                <p class="footer__link"><a href="{{ exchange_href }}">{{ 'footer.exchange' | t }}</a></p>
                 <p class="footer__link"><a href="mailto:{{ email }}">{{ email }}</a></p>
               {%- else -%}
                 <p class="footer__link">{{ 'footer.born_in_lahore' | t }}</p>
@@ -84,6 +85,14 @@
       {%- render 'footer-social' -%}
     </div>
     <div class="footer__legal">
+      {%- assign policy_list = shop.policies -%}
+      {%- if policy_list.size > 0 -%}
+        <nav class="footer__policies" aria-label="{{ 'footer.policies' | t }}">
+          {%- for policy in policy_list -%}
+            <a href="{{ policy.url }}">{{ policy.title | escape }}</a>
+          {%- endfor -%}
+        </nav>
+      {%- endif -%}
       <p>© {{ 'now' | date: '%Y' }} Khuwabb.{% if section.settings.legal_text != blank %} {{ section.settings.legal_text }}{% endif %}</p>
     </div>
   </div>

@@ -449,3 +449,24 @@
     transition: none;
   }
 }
+
+.footer__policies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.footer__policies a {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 19.6px;
+  color: rgba(247, 243, 236, 0.5);
+  text-decoration: none;
+}
+
+.footer__policies a:hover,
+.footer__policies a:focus-visible {
+  color: rgba(247, 243, 236, 0.9);
+  text-decoration: underline;
+}

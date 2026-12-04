@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "current": "Default",
   "presets": {
@@ -6,7 +15,7 @@
       "contact_email": "khuwabb@gmail.com",
       "checkout_enabled": true,
       "intro_enabled": true,
-      "intro_play_on": "all_but_product",
+      "intro_play_on": "once_per_session",
       "social_instagram_link": "https://www.instagram.com/khuwabb.co/",
       "social_tiktok_link": "https://tiktok.com",
       "social_pinterest_link": "https://pinterest.com"
