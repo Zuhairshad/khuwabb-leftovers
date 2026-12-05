@@ -68,10 +68,42 @@ class InstagramFeed extends HTMLElement {
         .filter(Boolean)
         .slice(0, this.limit);
       if (!posts.length) return;
-      this.render(posts);
+      // Only swap out the fallback tiles for posts whose image actually loads
+      // (a blocker can kill behold.pictures + the Instagram CDN for every post).
+      const loaded = await this.preloadPosts(posts);
+      if (loaded.length < Math.min(4, posts.length)) return; // not enough working images: keep fallback tiles
+      this.render(loaded);
     } catch (e) {
       /* keep the fallback tiles */
     }
+  }
+
+  // Preload every post's image off-DOM in parallel; keep only the ones that
+  // loaded, in feed order, with image/images pinned to the URL that worked.
+  preloadPosts(posts) {
+    return Promise.all(posts.map((p) => {
+      const candidates = p.images && p.images.length ? p.images : [p.image];
+      return this.preloadImage(candidates).then((url) => (url ? Object.assign({}, p, { image: url, images: [url] }) : null));
+    })).then((results) => results.filter(Boolean));
+  }
+
+  // Try each candidate URL in turn (first one that loads wins); each try is
+  // capped at ~6s so a blocked/hanging host doesn't stall the whole post.
+  async preloadImage(candidates) {
+    for (const url of candidates) {
+      if (await this.preloadOne(url)) return url;
+    }
+    return null;
+  }
+
+  preloadOne(url) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      const timer = setTimeout(() => resolve(false), 6000);
+      img.onload = () => { clearTimeout(timer); resolve(img.naturalWidth > 0); };
+      img.onerror = () => { clearTimeout(timer); resolve(false); };
+      img.src = url;
+    });
   }
 
   normalise(p) {
