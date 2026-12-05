@@ -83,6 +83,30 @@
       assign hr_group_size = 0
       for hr_name in hr_names
         assign hr_norm = hr_name | strip | downcase
+
+        comment
+          Hide sold-out colours: skip this colour before any media lookup / record append if no
+          variant with this Color option value is available (hr_ci < 0 = no Color option, so the
+          product's own availability stands in for the colour's).
+        endcomment
+        if section.settings.hide_sold_out
+          assign hr_colour_avail = false
+          if hr_ci < 0
+            assign hr_colour_avail = hr_p.available
+          else
+            for hr_cv in hr_p.variants
+              assign hr_cvc = hr_cv.options[hr_ci] | strip | downcase
+              if hr_cvc == hr_norm and hr_cv.available
+                assign hr_colour_avail = true
+                break
+              endif
+            endfor
+          endif
+          unless hr_colour_avail
+            continue
+          endunless
+        endif
+
         assign hr_media = nil
         for hr_m in hr_p.media
           if hr_m.media_type != 'image'
@@ -243,12 +267,20 @@
     endif
 
     comment
-      Lead jacket: rotate the tops ring so the chosen product (and colour) is piece 0, the piece the
-      hero lands on. Rotating keeps the round-robin neighbours in order.
+      Lead piece: rotate the row's ring so the chosen product (and colour) is piece 0, the piece
+      the hero lands on. Rotating keeps the round-robin neighbours in order. tops uses lead_top /
+      lead_top_colour, bottoms uses lead_bottom / lead_bottom_colour.
     endcomment
-    if hr_row == 'tops' and section.settings.lead_top != blank
-      assign hr_lead_handle = section.settings.lead_top.handle
-      assign hr_lead_colour = section.settings.lead_top_colour | strip | downcase
+    if hr_row == 'tops'
+      assign hr_lead_p = section.settings.lead_top
+      assign hr_lead_colour_raw = section.settings.lead_top_colour
+    else
+      assign hr_lead_p = section.settings.lead_bottom
+      assign hr_lead_colour_raw = section.settings.lead_bottom_colour
+    endif
+    if hr_lead_p != blank
+      assign hr_lead_handle = hr_lead_p.handle
+      assign hr_lead_colour = hr_lead_colour_raw | strip | downcase
       assign hr_il0 = hr_inter | split: '^^'
       assign hr_lead_at = -1
       for hr_rec in hr_il0
@@ -708,6 +740,25 @@
       "id": "lead_top_colour",
       "label": "Colour of the first jacket",
       "info": "Must match one of its Color options, e.g. Black. Leave empty for its first colour."
+    },
+    {
+      "type": "product",
+      "id": "lead_bottom",
+      "label": "First trouser shown",
+      "info": "The hero's bottom row lands on this trouser when the page opens. Leave empty to start with the first product in the trousers collection."
+    },
+    {
+      "type": "text",
+      "id": "lead_bottom_colour",
+      "label": "Colour of the first trouser",
+      "info": "Must match one of its Color options, e.g. White with red stripes. Leave empty for its first colour."
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_sold_out",
+      "label": "Hide sold-out colours",
+      "info": "Leave out colours with no size in stock.",
+      "default": true
     },
     {
       "type": "header",

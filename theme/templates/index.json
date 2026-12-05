@@ -43,8 +43,8 @@
             "collection": "jackets",
             "link": "",
             "tint": "#c9d2f2",
-            "cover_product": "womens-high-shine-vinyl-puffer-jacket",
-            "cover_colour": "Red",
+            "cover_product": "womens-hooded-full-sleeve-cropped-puffer-jacket",
+            "cover_colour": "Black",
             "tilt": "-1"
           }
         },
@@ -56,7 +56,7 @@
             "link": "",
             "tint": "#f6c9cf",
             "cover_product": "womens-boat-neck-long-sleeve-maxi-dress",
-            "cover_colour": "Maroon",
+            "cover_colour": "Black",
             "tilt": "1"
           }
         },
@@ -67,8 +67,8 @@
             "collection": "new-in",
             "link": "",
             "tint": "#f7d2b8",
-            "cover_product": "womens-hooded-full-sleeve-cropped-puffer-jacket",
-            "cover_colour": "Olive",
+            "cover_product": "women-trouser-two-full-panels",
+            "cover_colour": "White with red stripes",
             "tilt": "1"
           }
         },
@@ -86,12 +86,12 @@
         }
       },
       "block_order": [
-        "cat_gym",
         "cat_trousers",
+        "cat_newin",
         "cat_jackets",
         "cat_dresses",
-        "cat_tops",
-        "cat_newin"
+        "cat_gym",
+        "cat_tops"
       ],
       "settings": {
         "heading": "Find your fit",
@@ -102,10 +102,10 @@
     "new_arrivals": {
       "type": "new-arrivals",
       "settings": {
-        "heading": "New arrivals",
-        "cta_label": "Shop new in",
-        "cta_link": "shopify://collections/new-in",
-        "collection": "new-in",
+        "heading": "Wide-leg trousers",
+        "cta_label": "Shop trousers",
+        "cta_link": "shopify://collections/trousers",
+        "collection": "trousers",
         "limit": 14,
         "speed": 34,
         "pause_on_hover": true
@@ -118,13 +118,13 @@
           "type": "mood",
           "settings": {
             "name": "Campus days",
-            "note": "Easy wide trousers and a cropped gilet for early lectures.",
+            "note": "Easy wide-leg trousers for early lectures.",
             "color": "#d5e5be",
             "x": 9,
             "y": 89,
             "product_1": "ribbed-drawstring-wide-leg-trouser",
-            "product_2": "womens-hooded-sleeveless-cropped-puffer-jacket",
-            "product_3": "wide-leg-trouser-three-half-stripes"
+            "product_2": "wide-leg-trouser-three-half-stripes",
+            "product_3": "wide-leg-trouser-two-full-stripes"
           }
         },
         "mood_weekend": {
@@ -144,13 +144,13 @@
           "type": "mood",
           "settings": {
             "name": "Brunch dates",
-            "note": "Two easy maxis and a statement panelled trouser.",
+            "note": "A statement panelled trouser and an easy maxi.",
             "color": "#f5e7a6",
             "x": 31,
             "y": 89,
-            "product_1": "womens-side-pocket-cotton-maxi-dress",
+            "product_1": "women-trouser-two-full-panels",
             "product_2": "womens-boat-neck-long-sleeve-maxi-dress",
-            "product_3": "women-trouser-two-full-panels"
+            "product_3": "wide-leg-trouser-three-half-stripes"
           }
         },
         "mood_work": {
@@ -162,21 +162,21 @@
             "x": 42,
             "y": 89,
             "product_1": "seam-detail-co-ords-set",
-            "product_2": "cargo-pocket-trouser-for-women",
-            "product_3": "women-trouser-two-full-panels"
+            "product_2": "women-trouser-two-full-panels",
+            "product_3": "ribbed-drawstring-wide-leg-trouser"
           }
         },
         "mood_winter": {
           "type": "mood",
           "settings": {
             "name": "Winter layers",
-            "note": "Cropped puffers for chilly days.",
+            "note": "A glossy puffer over warm wide-leg trousers.",
             "color": "#f7d2b8",
             "x": 84,
             "y": 89,
-            "product_1": "womens-hooded-full-sleeve-cropped-puffer-jacket",
-            "product_2": "womens-high-shine-vinyl-puffer-jacket",
-            "product_3": "ribbed-drawstring-wide-leg-trouser"
+            "product_1": "womens-high-shine-vinyl-puffer-jacket",
+            "product_2": "ribbed-drawstring-wide-leg-trouser",
+            "product_3": "wide-leg-trouser-two-full-stripes"
           }
         }
       },
@@ -265,8 +265,11 @@
         "cta_label": "Add the look",
         "empty_cta_label": "Shop all",
         "empty_cta_link": "/collections/all",
-        "lead_top": "womens-high-shine-vinyl-puffer-jacket",
-        "lead_top_colour": "Black"
+        "lead_top": "womens-hooded-full-sleeve-cropped-puffer-jacket",
+        "lead_top_colour": "Black",
+        "lead_bottom": "women-trouser-two-full-panels",
+        "lead_bottom_colour": "White with red stripes",
+        "hide_sold_out": true
       }
     },
     "sale_marquee": {
@@ -285,13 +288,13 @@
           "type": "look",
           "settings": {
             "title": "Daily edit",
-            "description": "A cropped puffer gilet over the ribbed drawstring trouser. Easy layers for every day.",
+            "description": "The ribbed drawstring trouser with a cropped puffer gilet. Easy layers for every day.",
             "tint": "#c9d2f2",
             "fallback_image": "daily-edit",
             "image_alt": "The Daily edit look: Hooded Sleeveless Cropped Puffer Jacket in Beige with Ribbed Drawstring Wide Leg Trouser in Black",
-            "product_1": "womens-hooded-sleeveless-cropped-puffer-jacket",
-            "colour_1": "Beige",
-            "product_2": "ribbed-drawstring-wide-leg-trouser",
+            "product_1": "ribbed-drawstring-wide-leg-trouser",
+            "colour_1": "Black",
+            "product_2": "womens-hooded-sleeveless-cropped-puffer-jacket",
             "colour_2": "Black"
           }
         },
@@ -299,28 +302,28 @@
           "type": "look",
           "settings": {
             "title": "Off duty",
-            "description": "The olive cropped puffer with our cream high-waist jogger. Soft, warm and weekend-ready.",
+            "description": "Our cream high-waist jogger with a cropped puffer. Soft, warm and weekend-ready.",
             "tint": "#f6c9cf",
             "fallback_image": "off-duty",
             "image_alt": "The Off duty look: Hooded Full Sleeve Cropped Puffer Jacket in Olive with Shape High Waist Wide Leg Jogger in Cream",
-            "product_1": "womens-hooded-full-sleeve-cropped-puffer-jacket",
-            "colour_1": "Olive",
-            "product_2": "shape-high-waist-wide-leg-jogger",
-            "colour_2": "Cream"
+            "product_1": "shape-high-waist-wide-leg-jogger",
+            "colour_1": "Cream",
+            "product_2": "womens-hooded-full-sleeve-cropped-puffer-jacket",
+            "colour_2": "Black"
           }
         },
         "look_street_ready": {
           "type": "look",
           "settings": {
             "title": "Street ready",
-            "description": "High shine meets sporty stripes: the black vinyl puffer with the two-stripe wide-leg trouser.",
+            "description": "Sporty stripes meet high shine: the two-stripe wide-leg trouser with the vinyl puffer.",
             "tint": "#d5e5be",
             "fallback_image": "street-ready",
             "image_alt": "The Street ready look: Ladies Vinyl Jacket in Black with Wide Leg Trouser with Two Full Stripes in Blue",
-            "product_1": "womens-high-shine-vinyl-puffer-jacket",
-            "colour_1": "Black",
-            "product_2": "wide-leg-trouser-two-full-stripes",
-            "colour_2": "Blue"
+            "product_1": "wide-leg-trouser-two-full-stripes",
+            "colour_1": "Blue",
+            "product_2": "womens-high-shine-vinyl-puffer-jacket",
+            "colour_2": "Dark Green"
           }
         },
         "look_brunch_dates": {
@@ -333,13 +336,14 @@
             "image_alt": "The Brunch dates look: Boat Neck Long Sleeve Maxi Dress in Maroon",
             "product_1": "womens-boat-neck-long-sleeve-maxi-dress",
             "colour_1": "Maroon"
-          }
+          },
+          "disabled": true
         }
       },
       "block_order": [
         "look_daily_edit",
-        "look_off_duty",
         "look_street_ready",
+        "look_off_duty",
         "look_brunch_dates"
       ],
       "settings": {
