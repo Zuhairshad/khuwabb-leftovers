@@ -8,7 +8,30 @@
  * ------------------------------------------------------------
  */
 {
-  "current": "Default",
+  "current": {
+    "currency_prefix": "Rs.",
+    "contact_email": "khuwabb@gmail.com",
+    "checkout_enabled": true,
+    "intro_enabled": true,
+    "intro_play_on": "once_per_session",
+    "social_instagram_link": "https://www.instagram.com/khuwabb.co/",
+    "social_tiktok_link": "",
+    "social_pinterest_link": "",
+    "sections": {
+      "cart-drawer": {
+        "type": "cart-drawer",
+        "settings": {
+          "title": "Your bag",
+          "empty_text": "Your bag is empty.",
+          "empty_cta_label": "Start shopping",
+          "empty_cta_link": "shopify://collections/all",
+          "note_ready": "Cash on delivery. Delivery charges are shown at checkout.",
+          "free_over": 0
+        }
+      }
+    },
+    "content_for_index": []
+  },
   "presets": {
     "Default": {
       "currency_prefix": "Rs.",
@@ -17,8 +40,18 @@
       "intro_enabled": true,
       "intro_play_on": "once_per_session",
       "social_instagram_link": "https://www.instagram.com/khuwabb.co/",
-      "social_tiktok_link": "https://tiktok.com",
-      "social_pinterest_link": "https://pinterest.com"
+      "social_tiktok_link": "",
+      "social_pinterest_link": ""
     }
+  },
+  "platform_customizations": {
+    "custom_css": [
+      ".shopify-policy__container{padding-top:140px;padding-bottom:140px;max-width:720px}",
+      ".shopify-policy__title{text-align:left}",
+      ".shopify-policy__title h1{font-family:clashDisplay,\"clashDisplay Fallback\",sans-serif;font-size:52px;line-height:1.1;margin-bottom:32px}",
+      ".shopify-policy__body p,.shopify-policy__body li{line-height:1.7;margin:0 0 14px}",
+      ".shopify-policy__body h2,.shopify-policy__body h3{margin:36px 0 12px}",
+      ".shopify-policy__body ul,.shopify-policy__body ol{padding-left:20px;margin:0 0 14px}"
+    ]
   }
 }
