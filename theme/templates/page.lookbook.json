@@ -1,0 +1,84 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {}
+    },
+    "looks": {
+      "type": "shop-the-look",
+      "blocks": {
+        "look_daily_edit": {
+          "type": "look",
+          "settings": {
+            "title": "Daily edit",
+            "description": "The ribbed drawstring trouser with a cropped puffer gilet. Easy layers for every day.",
+            "tint": "#c9d2f2",
+            "fallback_image": "daily-edit",
+            "image_alt": "The Daily edit look: Hooded Sleeveless Cropped Puffer Jacket in Beige with Ribbed Drawstring Wide Leg Trouser in Black",
+            "product_1": "ribbed-drawstring-wide-leg-trouser",
+            "colour_1": "Black",
+            "product_2": "womens-hooded-sleeveless-cropped-puffer-jacket",
+            "colour_2": "Black"
+          }
+        },
+        "look_off_duty": {
+          "type": "look",
+          "settings": {
+            "title": "Off duty",
+            "description": "Our cream high-waist jogger with a cropped puffer. Soft, warm and weekend-ready.",
+            "tint": "#f6c9cf",
+            "fallback_image": "off-duty",
+            "image_alt": "The Off duty look: Hooded Full Sleeve Cropped Puffer Jacket in Olive with Shape High Waist Wide Leg Jogger in Cream",
+            "product_1": "shape-high-waist-wide-leg-jogger",
+            "colour_1": "Cream",
+            "product_2": "womens-hooded-full-sleeve-cropped-puffer-jacket",
+            "colour_2": "Black"
+          }
+        },
+        "look_street_ready": {
+          "type": "look",
+          "settings": {
+            "title": "Street ready",
+            "description": "Sporty stripes meet high shine: the two-stripe wide-leg trouser with the vinyl puffer.",
+            "tint": "#d5e5be",
+            "fallback_image": "street-ready",
+            "image_alt": "The Street ready look: Ladies Vinyl Jacket in Black with Wide Leg Trouser with Two Full Stripes in Blue",
+            "product_1": "wide-leg-trouser-two-full-stripes",
+            "colour_1": "Blue",
+            "product_2": "womens-high-shine-vinyl-puffer-jacket",
+            "colour_2": "Dark Green"
+          }
+        },
+        "look_brunch_dates": {
+          "type": "look",
+          "settings": {
+            "title": "Brunch dates",
+            "description": "The boat-neck maxi in maroon: sleek, long-sleeved and made for long lunches.",
+            "tint": "#f5e7a6",
+            "fallback_image": "brunch-dates",
+            "image_alt": "The Brunch dates look: Boat Neck Long Sleeve Maxi Dress in Maroon",
+            "product_1": "womens-boat-neck-long-sleeve-maxi-dress",
+            "colour_1": "Maroon"
+          },
+          "disabled": true
+        }
+      },
+      "block_order": [
+        "look_daily_edit",
+        "look_street_ready",
+        "look_off_duty",
+        "look_brunch_dates"
+      ],
+      "settings": {
+        "heading": "Shop the look",
+        "cta_label": "Shop all",
+        "cta_link": "/collections/all",
+        "total_label": "The look"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "looks"
+  ]
+}
