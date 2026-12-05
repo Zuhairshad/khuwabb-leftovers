@@ -1,0 +1,36 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "intro": {
+      "type": "collection-intro",
+      "settings": {
+        "note": "Relaxed wide-leg trousers in soft cotton rib and cotton terry. Tap any pair to take a closer look.",
+        "image_alt": "Khuwabb pieces on a clothes rail: a pink trouser, black top and trouser, maroon maxi and an olive puffer"
+      }
+    },
+    "grid": {
+      "type": "main-collection-grid",
+      "settings": {
+        "products_per_page": 48,
+        "eager_count": 4
+      }
+    },
+    "description": {
+      "type": "collection-description",
+      "settings": {}
+    }
+  },
+  "order": [
+    "intro",
+    "grid",
+    "description"
+  ]
+}
