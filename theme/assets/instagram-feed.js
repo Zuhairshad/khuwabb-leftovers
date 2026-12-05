@@ -84,20 +84,31 @@ class InstagramFeed extends HTMLElement {
     return {
       kind,
       image,
+      images: [image],
       href,
       video: kind === 'video' ? this.safeUrl(p.video) : null,
       caption: typeof p.caption === 'string' ? p.caption.trim() : '',
     };
   }
 
-  // Behold.so post -> internal shape.
+  // Behold.so post -> internal shape. Builds an ordered, de-duplicated candidate
+  // list so a blocked behold.pictures host falls back to the Instagram CDN.
   normaliseBehold(p) {
     const sizes = p.sizes && typeof p.sizes === 'object' ? p.sizes : {};
     const isVideo = p.mediaType === 'VIDEO';
-    const image = this.safeUrl(sizes.medium && sizes.medium.mediaUrl)
-      || this.safeUrl(sizes.large && sizes.large.mediaUrl)
-      || this.safeUrl(isVideo ? p.thumbnailUrl : p.mediaUrl)
-      || this.safeUrl(p.thumbnailUrl);
+    const candidates = [
+      sizes.medium && sizes.medium.mediaUrl,
+      sizes.large && sizes.large.mediaUrl,
+      sizes.small && sizes.small.mediaUrl,
+      isVideo ? p.thumbnailUrl : p.mediaUrl,
+      p.thumbnailUrl,
+    ];
+    const images = [];
+    candidates.forEach((c) => {
+      const url = this.safeUrl(c);
+      if (url && images.indexOf(url) === -1) images.push(url);
+    });
+    const image = images[0] || null;
     const href = this.safeUrl(p.permalink);
     if (!image || !href) return null;
     const kind = isVideo ? 'video' : p.mediaType === 'CAROUSEL_ALBUM' ? 'carousel' : 'image';
@@ -105,6 +116,7 @@ class InstagramFeed extends HTMLElement {
     return {
       kind,
       image,
+      images,
       href,
       video: isVideo ? this.safeUrl(p.mediaUrl) : null,
       caption: caption ? caption.trim() : '',
@@ -141,10 +153,10 @@ class InstagramFeed extends HTMLElement {
 
     const img = document.createElement('img');
     img.className = 'instagram-feed__media';
-    img.src = p.image;
     img.alt = '';
     img.loading = 'lazy';
     img.decoding = 'async';
+    this.setImageSrc(img, li, p.images && p.images.length ? p.images : [p.image]);
     a.appendChild(img);
 
     if (p.video) this.addReel(a, p.video);
@@ -166,6 +178,27 @@ class InstagramFeed extends HTMLElement {
 
     li.appendChild(a);
     return li;
+  }
+
+  // Try each candidate image URL in turn; if every one fails to load, drop the
+  // tile rather than leave a broken-image icon in the strip.
+  setImageSrc(img, li, candidates) {
+    let i = 0;
+    const cleanup = () => {
+      img.removeEventListener('error', tryNext);
+      img.removeEventListener('load', cleanup);
+    };
+    const tryNext = () => {
+      if (i >= candidates.length) {
+        cleanup();
+        li.hidden = true;
+        return;
+      }
+      img.src = candidates[i++];
+    };
+    img.addEventListener('error', tryNext);
+    img.addEventListener('load', cleanup);
+    tryNext();
   }
 
   // Muted looping video over the cover frame; plays while >= 50% visible.
