@@ -11,6 +11,30 @@
     <script src="{{ 'cart.js' | asset_url }}" defer></script>
     <script src="{{ 'appear.js' | asset_url }}" defer></script>
     {{ content_for_header }}
+    {%- unless request.design_mode -%}
+      {%- comment -%}
+        Microsoft Clarity (project zp87oy52eg). The queue stub is set up at once,
+        but the tag itself loads after the page's load event when the browser is idle,
+        so it never competes with the hero for bandwidth or main-thread time.
+      {%- endcomment -%}
+      <script>
+        (function (w, d, id) {
+          w.clarity = w.clarity || function () { (w.clarity.q = w.clarity.q || []).push(arguments); };
+          function inject() {
+            var s = d.createElement('script');
+            s.async = true;
+            s.src = 'https://www.clarity.ms/tag/' + id;
+            d.head.appendChild(s);
+          }
+          function idle() {
+            if ('requestIdleCallback' in w) w.requestIdleCallback(inject, { timeout: 3000 });
+            else setTimeout(inject, 1500);
+          }
+          if (d.readyState === 'complete') idle();
+          else w.addEventListener('load', idle, { once: true });
+        })(window, document, 'zp87oy52eg');
+      </script>
+    {%- endunless -%}
   </head>
 
   <body class="template-{{ template.name | handle }}{% if template.suffix %} template-{{ template.name | handle }}--{{ template.suffix | handle }}{% endif %}">
