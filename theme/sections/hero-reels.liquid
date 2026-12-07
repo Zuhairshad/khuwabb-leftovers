@@ -22,6 +22,14 @@
 {%- liquid
   assign hr_set = section.settings.set_product
   comment
+    Products hidden from the hero shuffle (settings.exclude_products): stay in tops_collection /
+    bottoms_collection, just never produce a ring piece. '|id|' lookup string, checked below.
+  endcomment
+  assign hr_exclude = '|'
+  for hr_x in section.settings.exclude_products
+    assign hr_exclude = hr_exclude | append: hr_x.id | append: '|'
+  endfor
+  comment
     240 added below 300 (Dec 2026 perf fix): PageSpeed measured ring pieces like the checked
     shacket (360w for a 303px display) and the two-stripe trouser (360w for 260px) landing on
     the 300/360 step when something closer to 240-300 would do, on top of the usual DPR-driven
@@ -60,6 +68,19 @@
       else
         assign hr_p = hr_set
         assign hr_view = hr_set_view
+      endif
+
+      comment
+        Hide from hero (settings.exclude_products): only collection products, never the set product.
+        Skipping before any media lookup / record append leaves hr_group_size at 0 for this product,
+        the same end state hide_sold_out leaves a product in when every colour is unavailable, so
+        nothing downstream (hr_groups, hr_rendered, hr_products_json, the interleave) sees a gap.
+      endcomment
+      if hr_i < hr_count
+        assign hr_excl_key = '|' | append: hr_p.id | append: '|'
+        if hr_exclude contains hr_excl_key
+          continue
+        endif
       endif
 
       assign hr_opt = hr_p.options_by_name['Color']
@@ -700,6 +721,13 @@
       "id": "set_product",
       "label": "Set product",
       "info": "Pick this after adding the section: presets cannot include products. Its piece-top and piece-bottom images join the top and bottom rows as one set."
+    },
+    {
+      "type": "product_list",
+      "id": "exclude_products",
+      "label": "Hide from hero",
+      "info": "These products stay in their collections but never appear in the hero shuffle.",
+      "limit": 20
     },
     {
       "type": "product",

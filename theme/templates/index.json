@@ -242,6 +242,9 @@
         "lead_top_colour": "Black",
         "lead_bottom": "women-trouser-two-full-panels",
         "lead_bottom_colour": "White with red stripes",
+        "exclude_products": [
+          "womens-checked-shacket-oversized"
+        ],
         "hide_sold_out": true
       }
     },
