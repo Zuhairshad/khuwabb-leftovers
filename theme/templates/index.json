@@ -326,25 +326,27 @@
             "colour_2": "Dark Green"
           }
         },
-        "look_brunch_dates": {
+        "look_all_black": {
           "type": "look",
           "settings": {
-            "title": "Brunch dates",
-            "description": "The boat-neck maxi in maroon: sleek, long-sleeved and made for long lunches.",
+            "title": "All black",
+            "description": "Head-to-toe black: a long-sleeve rib top with wide-leg trousers. Easy to dress up or down.",
             "tint": "#f5e7a6",
-            "fallback_image": "brunch-dates",
-            "image_alt": "The Brunch dates look: Boat Neck Long Sleeve Maxi Dress in Maroon",
-            "product_1": "womens-boat-neck-long-sleeve-maxi-dress",
-            "colour_1": "Maroon"
-          },
-          "disabled": true
+            "image": "shopify://shop_images/look-all-black.jpg",
+            "fallback_image": "none",
+            "image_alt": "The All black look: a model in a black long-sleeve rib top and black wide-leg trousers",
+            "product_1": "seam-detail-co-ords-set",
+            "colour_1": "Black",
+            "product_2": "ribbed-drawstring-wide-leg-trouser",
+            "colour_2": "Black"
+          }
         }
       },
       "block_order": [
         "look_daily_edit",
         "look_street_ready",
         "look_off_duty",
-        "look_brunch_dates"
+        "look_all_black"
       ],
       "settings": {
         "heading": "Shop the look",
