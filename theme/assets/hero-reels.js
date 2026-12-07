@@ -109,28 +109,55 @@
   // ---- <hero-reels> --------------------------------------------------------
   class HeroReels extends HTMLElement {
     // The script is loaded async, so it can run (and this callback can fire) while the parser is still
-    // inside the element: its children and the JSON payload may not exist yet. While the document is
-    // still loading, wait (once) for readyState to leave 'loading' (parsing finished, whole DOM present,
-    // before deferred scripts run); otherwise (script arrived late) init at once.
+    // inside the element: its children and the JSON payload may not exist yet. Perf fix (Dec 2026): wait
+    // only for THIS element's own payload to be parsed, not for the whole document (the hero sits near
+    // the top of the page; waiting on document.readyState used to tie the first paint of the garment
+    // photos to every section below the hero finishing parsing, which is the main cause of multi-second
+    // blank heroes on slow connections / low-end phones). A MutationObserver on this element resolves as
+    // soon as its JSON payload script exists with parseable content; a readystatechange listener is kept
+    // only as a last-resort fallback in case something stops that payload from ever arriving.
     connectedCallback() {
       if (this._disposer || this._pending) return
-      if (document.readyState === 'loading') {
-        var self = this
-        this._pending = function () {
-          if (document.readyState === 'loading') return
-          document.removeEventListener('readystatechange', self._pending)
-          self._pending = null
-          if (self.isConnected && !self._disposer) self._disposer = self._init()
-        }
-        document.addEventListener('readystatechange', this._pending)
+      if (this._dataReady()) {
+        this._disposer = this._init()
         return
       }
-      this._disposer = this._init()
+      var self = this
+      var settle = function () {
+        if (!self._pending) return
+        self._pending.mo.disconnect()
+        document.removeEventListener('readystatechange', self._pending.rsc)
+        self._pending = null
+        if (self.isConnected && !self._disposer) self._disposer = self._init()
+      }
+      var mo = new MutationObserver(function () {
+        if (self._dataReady()) settle()
+      })
+      mo.observe(this, { childList: true, subtree: true, characterData: true })
+      var rsc = function () {
+        if (document.readyState === 'loading') return
+        settle()
+      }
+      document.addEventListener('readystatechange', rsc)
+      this._pending = { mo: mo, rsc: rsc }
+    }
+
+    // The JSON payload script (sections/hero-reels.liquid) exists and has been fully parsed.
+    _dataReady() {
+      var dataEl = this.querySelector('script[data-hero-reels-data]')
+      if (!dataEl || !dataEl.textContent) return false
+      try {
+        JSON.parse(dataEl.textContent)
+      } catch (e) {
+        return false
+      }
+      return true
     }
 
     disconnectedCallback() {
       if (this._pending) {
-        document.removeEventListener('readystatechange', this._pending)
+        this._pending.mo.disconnect()
+        document.removeEventListener('readystatechange', this._pending.rsc)
         this._pending = null
       }
       if (this._disposer) this._disposer()
@@ -332,10 +359,16 @@
         }
       }
 
-      function tweenTo(row, to, dur, back, delay) {
+      // `from` lets a tween's start point differ from the row's current (rendered) offset without
+      // jumping there early: tick() only reads `tween.from` once the delay elapses (p >= 0), so
+      // whatever is on screen now (the server-rendered piece 0, matching off = 0) keeps showing,
+      // untouched, for the whole delay - the intro's "parked, off-screen" jump happens in the same
+      // frame the spin visibly starts, not seconds earlier (perf fix, Dec 2026: no more blank hero
+      // while the row waits out its intro delay).
+      function tweenTo(row, to, dur, back, delay, from) {
         var s = st[row]
         s.spring = null
-        s.tween = { from: s.off, to: to, t0: performance.now() + (delay || 0), dur: dur, back: back }
+        s.tween = { from: from === undefined ? s.off : from, to: to, t0: performance.now() + (delay || 0), dur: dur, back: back }
       }
       function nearest(row) {
         return Math.round(st[row].off)
@@ -427,8 +460,8 @@
           var target = intro ? 0 : options.length ? options[Math.floor(rnd() * options.length)] : now
           var dir = SPIN_DIR[row]
           var to = shuffleTo(n, dir, now, target, nearest(row), intro)
-          if (intro) st[row].off = to - dir * (Math.max(8, n) + 3)
-          tweenTo(row, to, reduced ? 1 : 1500 + ri * 260, true, reduced ? 0 : ri * 140 + (intro ? introDelayMs : 0))
+          var from = intro ? to - dir * (Math.max(8, n) + 3) : undefined
+          tweenTo(row, to, reduced ? 1 : 1500 + ri * 260, true, reduced ? 0 : ri * 140 + (intro ? introDelayMs : 0), from)
         })
         if (!intro) {
           lastInteraction = performance.now()

@@ -409,7 +409,7 @@
   <hero-reels
     class="hero-reels__root"
     data-code-component
-    style="background: {{ hr_bg }}; --flavour: {{ hr_bg }};"
+    style="background: {{ hr_bg }}; --flavour: {{ hr_bg }}; --hr-top-inset: {{ section.settings.top_inset | divided_by: 100.0 }}; --hr-top-space: {{ section.settings.top_space }}px; --hr-top-space-mobile: {{ section.settings.top_space_mobile }}px; --hr-look-scale: {{ section.settings.look_scale }};"
   >
     <div class="hero-reels__glow" aria-hidden="true"></div>
     {%- for block in hr_flavours -%}
@@ -443,33 +443,20 @@
         {%- endif -%}
         {%- assign hr_n = hr_arr.size -%}
         {%- comment -%}
-          Photos in the server HTML (src set): what is on screen when the row first shows. With the intro that is the
-          spot the row is parked at (parked = -dir * (max(8, n) + 3), dir tops +1, bottoms -1) and one either side, since
-          the row spins in from there; without it, the centre and one either side. Everything else (the centre once the
-          intro lands, the rest of the ring) gets its src from hero-reels.js, low priority, so it never competes with the
-          first photo (see the JSON note below).
+          Photos in the server HTML (src set): piece 0 of each row (the lead look, lead_top/lead_bottom) and
+          one either side, always - with or without the intro - so the hero shows its garments at first paint
+          with no wait on JS, image decode or the intro delay (perf fix, Dec 2026). hero-reels.js's spin, when
+          it plays, still animates the row in from an off-screen "parked" ring position, but it now starts
+          from this already-visible piece-0 photo instead of from blank. Everything else (the rest of the
+          ring) gets its src from hero-reels.js, low priority, so it never competes with the first photo (see
+          the JSON note below).
         {%- endcomment -%}
-        {%- assign hr_park = 8 -%}
-        {%- if hr_n > 8 -%}
-          {%- assign hr_park = hr_n -%}
-        {%- endif -%}
-        {%- assign hr_park = hr_park | plus: 3 -%}
-        {%- if hr_row == 'tops' -%}
-          {%- assign hr_park = 0 | minus: hr_park -%}
-        {%- endif -%}
         {%- assign hr_ref = 0 -%}
-        {%- if hr_intro -%}
-          {%- assign hr_ref = hr_park -%}
-        {%- endif -%}
         {%- comment -%}
-          fetchpriority="high" goes on ONE image per page: the tops row's first-loaded photo (the parked spot
-          while the intro plays, since the row spins in from there, else piece 0). The bottoms row's matching
-          photo still loads eagerly but without the priority hint.
+          fetchpriority="high" goes on ONE image per page: the tops row's piece 0 (the LCP element). The
+          bottoms row's matching photo still loads eagerly but without the priority hint.
         {%- endcomment -%}
         {%- assign hr_first_idx = 0 -%}
-        {%- if hr_intro and hr_n > 0 -%}
-          {%- assign hr_first_idx = hr_park | modulo: hr_n | plus: hr_n | modulo: hr_n -%}
-        {%- endif -%}
         {%- for hr_rec in hr_arr -%}
           {%- assign hr_f = hr_rec | split: '~~' -%}
           {%- assign hr_idx = forloop.index0 -%}
