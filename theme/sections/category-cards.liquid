@@ -74,11 +74,20 @@
             <div class="category-cards__piece">
               <div class="category-cards__cutout" style="aspect-ratio: {{ cc_ratio }};">
                 {%- if cc_product != blank -%}
+                  {%- comment -%}
+                    Rendered width is driven by the cutout's fixed height (86% of a 300px card
+                    below 1199.98px, 44%/78% of a 560px row above it) times the photo's aspect
+                    ratio, not by viewport width directly -- vw-based sizes (the old
+                    "45vw/30vw/360px") wildly overestimate it. Measured widths across the real
+                    cards: ~97-163px below 1199.98px, ~103-250px above it (the open card tops out
+                    at 250px). Use fixed px steps with headroom instead of vw.
+                  {%- endcomment -%}
                   {%- render 'cutout-image',
                     product: cc_product,
                     colour: cc_colour,
                     view: 'front',
-                    sizes: '(max-width: 809px) 45vw, (max-width: 1199px) 30vw, 360px',
+                    widths: '180,240,360,540',
+                    sizes: '(max-width: 1199.98px) 190px, 280px',
                     decorative: true
                   -%}
                 {%- endif -%}

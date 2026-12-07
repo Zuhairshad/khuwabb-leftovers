@@ -85,10 +85,11 @@
                     assign cell_ci = i | plus: a | plus: 1 | modulo: 5
                     assign cell_color = colors[cell_ci]
                     assign img_file = 'intro-' | append: img_j | append: '.webp'
+                    assign img_small_file = 'intro-' | append: img_j | append: '-small.webp'
                     assign img_idx = img_j | minus: 1
                     assign img_h = img_heights[img_idx]
                   -%}
-                  <div class="scoop-intro__cell" style="background: {{ cell_color }};"><img class="scoop-intro__frame" src="{{ img_file | asset_url }}" alt="" width="300" height="{{ img_h }}" fetchpriority="low" decoding="async" draggable="false"></div>
+                  <div class="scoop-intro__cell" style="background: {{ cell_color }};"><img class="scoop-intro__frame" src="{{ img_file | asset_url }}" srcset="{{ img_small_file | asset_url }} 160w, {{ img_file | asset_url }} 300w" sizes="min(9.8vw, 195px)" alt="" width="300" height="{{ img_h }}" fetchpriority="low" decoding="async" draggable="false"></div>
                 {%- endif -%}
               {%- endfor -%}
             </div>

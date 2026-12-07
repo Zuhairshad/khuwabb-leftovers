@@ -49,6 +49,15 @@
     assign hc_sizes = '206px'
   endif
 
+  # Measured cutout display width in the ticker is ~206px (matches the 206px sizes value), so the
+  # default widths list (360,480,640) forces a 360w/640w download when a smaller step would do.
+  # Grid keeps the wider default list since its sizes value (90vw/280px) can need a larger file.
+  if hc_context == 'grid'
+    assign hc_widths = '360,480,640'
+  else
+    assign hc_widths = '180,240,360,540'
+  endif
+
   assign hc_cutout_class = nil
   if product.handle == 'seam-detail-co-ords-set' or product.handle == 'gym-co-ords-set'
     assign hc_cutout_class = 'hanger-card__cutout--one-garment'
@@ -78,7 +87,7 @@
     {%- render 'cutout-image',
       product: product,
       view: 'front',
-      widths: '360,480,640',
+      widths: hc_widths,
       sizes: hc_sizes,
       loading: hc_loading,
       decorative: true,

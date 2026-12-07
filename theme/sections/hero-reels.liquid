@@ -21,7 +21,13 @@
 
 {%- liquid
   assign hr_set = section.settings.set_product
-  assign hr_widths = '300,360,420,480,540,640' | split: ','
+  comment
+    240 added below 300 (Dec 2026 perf fix): PageSpeed measured ring pieces like the checked
+    shacket (360w for a 303px display) and the two-stripe trouser (360w for 260px) landing on
+    the 300/360 step when something closer to 240-300 would do, on top of the usual DPR-driven
+    jump to the next real step up.
+  endcomment
+  assign hr_widths = '240,300,360,420,480,540,640' | split: ','
   assign hr_rows = 'tops,bottoms' | split: ','
   assign hr_rendered = '|'
   assign hr_need = '|'
@@ -483,42 +489,21 @@
             {%- if hr_load -%}
               {%- if hr_fp != blank -%}
                 {%- comment -%}
-                  LCP preload. Shopify turns image_tag's preload: true into an HTTP `Link: <url>; rel=preload; as=image`
-                  header (with imagesrcset / imagesizes), sent before the HTML so the browser starts the download
-                  early. A <link rel=preload> in the body would gain nothing (the scanner already finds the <img>),
-                  and layout/theme.liquid can't see these variables. The output is discarded on purpose: the visible
-                  <img> below stays hand-built. Widths = exactly the srcset widths above; once per page (tops row only).
+                  LCP preload. `image_tag: preload: true` only sends a Link: <url>; rel=preload; as=image
+                  header (imagesrcset/imagesizes included) -- it has no fetchpriority parameter, and the
+                  header it sends can't carry one either (checked shopify.dev's image_tag and preload_tag
+                  filter docs: fetchpriority isn't a documented image_tag param, and the Link header's
+                  example only ever shows as=image / imagesrcset / imagesizes). PageSpeed's "fetchpriority
+                  should be applied to the image preload request" audit reads the resource's actual fetch
+                  priority, which a plain <link> element DOES control via its fetchpriority attribute, so
+                  use the `preload_tag` filter instead (it accepts arbitrary HTML attributes, including
+                  fetchpriority) and render the <link> inline -- `rel=preload` is body-ok in the HTML spec.
+                  It also still adds the resource to the response's Link header (same as image_tag:preload),
+                  so discovery is no later than before. href/imagesrcset/imagesizes are exactly hr_f[4]/
+                  hr_f[5]/hr_sizes -- the same values the visible <img> below uses -- so the preloaded file
+                  is guaranteed to be the one the <img> actually requests.
                 {%- endcomment -%}
-                {%- assign hr_pre_prod = hr_set -%}
-                {%- if hr_set.handle != hr_f[1] -%}
-                  {%- assign hr_pre_prod = section.settings.tops_collection.products | where: 'handle', hr_f[1] | first -%}
-                {%- endif -%}
-                {%- assign hr_pre_media = nil -%}
-                {%- for hr_pm in hr_pre_prod.media -%}
-                  {%- assign hr_pm_id = hr_pm.id | append: '' -%}
-                  {%- if hr_pm_id == hr_f[9] and hr_pm.media_type == 'image' -%}
-                    {%- assign hr_pre_media = hr_pm -%}
-                    {%- break -%}
-                  {%- endif -%}
-                {%- endfor -%}
-                {%- if hr_pre_media != nil -%}
-                  {%- assign hr_pre_widths = '' -%}
-                  {%- for hr_w in hr_widths -%}
-                    {%- assign hr_wi = hr_w | strip | plus: 0 -%}
-                    {%- if hr_wi <= hr_pre_media.preview_image.width -%}
-                      {%- if hr_pre_widths != '' -%}{%- assign hr_pre_widths = hr_pre_widths | append: ',' -%}{%- endif -%}
-                      {%- assign hr_pre_widths = hr_pre_widths | append: hr_wi -%}
-                    {%- endif -%}
-                  {%- endfor -%}
-                  {%- if hr_pre_widths == '' -%}
-                    {%- assign hr_pre_widths = hr_pre_media.preview_image.width -%}
-                  {%- endif -%}
-                  {%- assign hr_pre_top = hr_f[6] | plus: 0 -%}
-                  {%- # theme-check-disable-next-line UnusedAssign -%}
-                  {%- capture hr_preload -%}
-                    {{- hr_pre_media | image_url: width: hr_pre_top | image_tag: widths: hr_pre_widths, sizes: hr_sizes, preload: true -}}
-                  {%- endcapture -%}
-                {%- endif -%}
+                {{- hr_f[4] | preload_tag: as: 'image', fetchpriority: 'high', imagesrcset: hr_f[5], imagesizes: hr_sizes -}}
               {%- endif -%}
               <img
                 src="{{ hr_f[4] }}"
