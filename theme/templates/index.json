@@ -249,7 +249,7 @@
         "tops_collection": "jackets",
         "bottoms_collection": "trousers",
         "set_product": "gym-co-ords-set",
-        "intro": true,
+        "intro": false,
         "intro_delay": 2.9,
         "auto_shuffle": 0,
         "curve": 1,
