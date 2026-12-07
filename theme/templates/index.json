@@ -165,12 +165,26 @@
             "product_2": "ribbed-drawstring-wide-leg-trouser",
             "product_3": "wide-leg-trouser-two-full-stripes"
           }
+        },
+        "mood_city": {
+          "type": "mood",
+          "settings": {
+            "name": "City days",
+            "note": "Wide-leg trousers for errands, coffee and everything in between.",
+            "color": "#c9d2f2",
+            "x": 42,
+            "y": 89,
+            "product_1": "wide-leg-trouser-two-full-stripes",
+            "product_2": "women-trouser-two-full-panels",
+            "product_3": "seam-detail-co-ords-set"
+          }
         }
       },
       "block_order": [
         "mood_campus",
         "mood_weekend",
         "mood_brunch",
+        "mood_city",
         "mood_winter"
       ],
       "settings": {
@@ -215,12 +229,20 @@
             "name": "Winter",
             "color": "#f7d2b8"
           }
+        },
+        "flavour-city": {
+          "type": "flavour",
+          "settings": {
+            "name": "City",
+            "color": "#c9d2f2"
+          }
         }
       },
       "block_order": [
         "flavour-campus",
         "flavour-weekend",
         "flavour-brunch",
+        "flavour-city",
         "flavour-winter"
       ],
       "settings": {
