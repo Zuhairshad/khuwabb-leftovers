@@ -12,18 +12,6 @@
     "category_cards": {
       "type": "category-cards",
       "blocks": {
-        "cat_gym": {
-          "type": "category",
-          "settings": {
-            "title": "Gym wear",
-            "collection": "gym-wear",
-            "link": "",
-            "tint": "#d5e5be",
-            "cover_product": "gym-co-ords-set",
-            "cover_colour": "Light Pink",
-            "tilt": "-1"
-          }
-        },
         "cat_trousers": {
           "type": "category",
           "settings": {
@@ -71,27 +59,13 @@
             "cover_colour": "White with red stripes",
             "tilt": "1"
           }
-        },
-        "cat_tops": {
-          "type": "category",
-          "settings": {
-            "title": "Tops",
-            "collection": "tops",
-            "link": "",
-            "tint": "#f5e7a6",
-            "cover_product": "premium-velvet-high-neck-top-women",
-            "cover_colour": "Purple",
-            "tilt": "-1"
-          }
         }
       },
       "block_order": [
         "cat_trousers",
         "cat_newin",
         "cat_jackets",
-        "cat_dresses",
-        "cat_gym",
-        "cat_tops"
+        "cat_dresses"
       ],
       "settings": {
         "heading": "Find your fit",
@@ -248,7 +222,6 @@
       "settings": {
         "tops_collection": "jackets",
         "bottoms_collection": "trousers",
-        "set_product": "gym-co-ords-set",
         "intro": false,
         "intro_delay": 2.9,
         "auto_shuffle": 0,
