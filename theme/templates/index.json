@@ -388,7 +388,7 @@
         "l2": {
           "type": "label",
           "settings": {
-            "text": "Custom stitching",
+            "text": "Export quality",
             "icon": "needle"
           }
         },
