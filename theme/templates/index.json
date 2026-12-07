@@ -223,13 +223,6 @@
             "color": "#f5e7a6"
           }
         },
-        "flavour-work": {
-          "type": "flavour",
-          "settings": {
-            "name": "Work",
-            "color": "#c9d2f2"
-          }
-        },
         "flavour-winter": {
           "type": "flavour",
           "settings": {
@@ -242,7 +235,6 @@
         "flavour-campus",
         "flavour-weekend",
         "flavour-brunch",
-        "flavour-work",
         "flavour-winter"
       ],
       "settings": {
