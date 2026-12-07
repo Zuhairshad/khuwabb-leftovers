@@ -79,13 +79,17 @@
         {%- for ig_slug in ig_slugs -%}
           {%- liquid
             assign ig_src = ig_slug | append: '-640w.webp' | asset_url
+            assign ig_u400 = ig_slug | append: '-400w.webp' | asset_url
+            assign ig_u640 = ig_slug | append: '-640w.webp' | asset_url
+            assign ig_u960 = ig_slug | append: '-960w.webp' | asset_url
+            assign ig_u1280 = ig_slug | append: '-1280w.webp' | asset_url
             case ig_slug
               when 'wear-the-dream'
-                assign ig_srcset = ig_slug | append: '-640w.webp' | asset_url | append: ' 640w, ' | append: ig_slug | append: '-960w.webp' | asset_url | append: ' 960w, ' | append: ig_slug | append: '-1280w.webp' | asset_url | append: ' 1280w'
+                assign ig_srcset = ig_u640 | append: ' 640w, ' | append: ig_u960 | append: ' 960w, ' | append: ig_u1280 | append: ' 1280w'
               when 'collections'
-                assign ig_srcset = ig_slug | append: '-640w.webp' | asset_url | append: ' 640w, ' | append: ig_slug | append: '-960w.webp' | asset_url | append: ' 960w, ' | append: ig_slug | append: '-1280w.webp' | asset_url | append: ' 1280w'
+                assign ig_srcset = ig_u640 | append: ' 640w, ' | append: ig_u960 | append: ' 960w, ' | append: ig_u1280 | append: ' 1280w'
               else
-                assign ig_srcset = ig_slug | append: '-400w.webp' | asset_url | append: ' 400w, ' | append: ig_slug | append: '-640w.webp' | asset_url | append: ' 640w, ' | append: ig_slug | append: '-960w.webp' | asset_url | append: ' 960w'
+                assign ig_srcset = ig_u400 | append: ' 400w, ' | append: ig_u640 | append: ' 640w, ' | append: ig_u960 | append: ' 960w'
             endcase
           -%}
           <li class="instagram-feed__tile">
