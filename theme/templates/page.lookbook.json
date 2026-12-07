@@ -62,15 +62,13 @@
           "type": "look",
           "settings": {
             "title": "All black",
-            "description": "Head-to-toe black: a long-sleeve rib top with wide-leg trousers. Easy to dress up or down.",
+            "description": "The Seam Detail Co-ords Set: a long-sleeve rib top and matching wide-leg trouser with sleek seam lines. Easy to dress up or down.",
             "tint": "#f5e7a6",
-            "image": "shopify://shop_images/look-all-black.jpg",
+            "image": "shopify://shop_images/look-all-black-portrait.jpg",
             "fallback_image": "none",
-            "image_alt": "The All black look: a model in a black long-sleeve rib top and black wide-leg trousers",
+            "image_alt": "The All black look: the Seam Detail Co-ords Set in black, a long-sleeve rib top and wide-leg trouser",
             "product_1": "seam-detail-co-ords-set",
-            "colour_1": "Black",
-            "product_2": "ribbed-drawstring-wide-leg-trouser",
-            "colour_2": "Black"
+            "colour_1": "Black"
           }
         }
       },
