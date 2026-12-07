@@ -30,7 +30,14 @@
         }
       }
     },
-    "content_for_index": []
+    "content_for_index": [],
+    "blocks": {
+      "2200952712151285029": {
+        "type": "shopify://apps/microsoft-clarity/blocks/brandAgents_js/31c3d126-8116-4b4a-8ba1-baeda7c4aeea",
+        "disabled": true,
+        "settings": {}
+      }
+    }
   },
   "presets": {
     "Default": {
@@ -46,12 +53,12 @@
   },
   "platform_customizations": {
     "custom_css": [
-      ".shopify-policy__container{padding-top:140px;padding-bottom:140px;max-width:720px}",
-      ".shopify-policy__title{text-align:left}",
-      ".shopify-policy__title h1{font-family:clashDisplay,\"clashDisplay Fallback\",sans-serif;font-size:52px;line-height:1.1;margin-bottom:32px}",
-      ".shopify-policy__body p,.shopify-policy__body li{line-height:1.7;margin:0 0 14px}",
-      ".shopify-policy__body h2,.shopify-policy__body h3{margin:36px 0 12px}",
-      ".shopify-policy__body ul,.shopify-policy__body ol{padding-left:20px;margin:0 0 14px}"
+      ".shopify-policy__container {padding-top: 140px; padding-bottom: 140px; max-width: 720px;}",
+      ".shopify-policy__title {text-align: left;}",
+      ".shopify-policy__title h1 {font-family: clashDisplay, \"clashDisplay Fallback\", sans-serif; font-size: 52px; line-height: 1.1; margin-bottom: 32px;}",
+      ".shopify-policy__body p,.shopify-policy__body li {line-height: 1.7; margin: 0 0 14px;}",
+      ".shopify-policy__body h2,.shopify-policy__body h3 {margin: 36px 0 12px;}",
+      ".shopify-policy__body ul,.shopify-policy__body ol {padding-left: 20px; margin: 0 0 14px;}"
     ]
   }
 }
