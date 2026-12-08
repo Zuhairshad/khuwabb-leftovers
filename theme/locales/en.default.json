@@ -242,7 +242,8 @@
   "nav": {
     "shop": "Shop",
     "new_in": "New in",
-    "lookbook": "Lookbook"
+    "lookbook": "Lookbook",
+    "about": "About"
   },
   "footer": {
     "about": "Our story",

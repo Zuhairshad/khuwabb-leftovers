@@ -20,6 +20,9 @@
     <a href="{{ routes.all_products_collection_url }}">{{ 'nav.shop' | t }}</a>
     <a href="{{ routes.collections_url }}/new-in">{{ 'nav.new_in' | t }}</a>
     <a href="{{ routes.root_url }}#looks">{{ 'nav.lookbook' | t }}</a>
+    {%- if pages['about-us'].published_at != blank -%}
+      <a href="{{ pages['about-us'].url }}">{{ 'nav.about' | t }}</a>
+    {%- endif -%}
   {%- endif -%}
 {%- endcapture -%}
 
@@ -127,7 +130,7 @@
       "id": "menu",
       "label": "Menu",
       "default": "main-menu",
-      "info": "Falls back to Shop, New in and Lookbook if the menu is empty."
+      "info": "Falls back to Shop, New in, Lookbook and About if the menu is empty."
     },
     {
       "type": "checkbox",
