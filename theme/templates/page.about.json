@@ -1,0 +1,147 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-about",
+      "blocks": {
+        "meaning": {
+          "type": "text",
+          "settings": {
+            "heading": "What Does Khuwabb Mean?",
+            "anchor": "meaning",
+            "body": "<p>Khuwabb is the brand spelling of the Urdu word خواب (pronounced <em>khwaab</em>). In English, خواب means <strong>dream</strong>. The word comes to Urdu from Persian, and the <a href=\"https://www.rekhtadictionary.com/meaning-of-khvaab?lang=ur\">Rekhta Dictionary</a> lists its meanings as dream, sleep and vision, along with thought and imagination.</p><p>In Roman Urdu the word is usually written Khwab, Khwaab or Khawab. Beyond the dreams we see at night, it carries imagination, ambition and hope: in Urdu, to see a dream (خواب دیکھنا) is also to aspire to something.</p><p>Khuwabb, with its double b, is the distinctive spelling we chose for our fashion brand. It keeps the brand tied to the word while making the name its own.</p>"
+          }
+        },
+        "dream": {
+          "type": "text",
+          "settings": {
+            "heading": "The Dream Behind Khuwabb",
+            "anchor": "",
+            "body": "<p>A dream is personal. No two people see the same one, and nobody else can decide what yours should be. That idea sits at the heart of Khuwabb.</p><p>We believe clothes should help you feel like yourself: confident when you walk into a room, comfortable enough to forget what you are wearing, and free to express a mood without having to explain it. We want every piece to feel like a dream you never want to wake up from.</p>"
+          }
+        },
+        "everyday": {
+          "type": "text",
+          "settings": {
+            "heading": "From Dreams to Everyday Fashion",
+            "anchor": "",
+            "body": "<p>What you wear is one of the first things people read about you, and one of the few things you choose every single day. Wide-leg trousers for class, a co-ord set for a day out, a jacket for a cold Lahore evening: each is a small decision about who you are and who you want to become.</p><p>That is why Khuwabb is built around everyday clothes rather than once-a-year occasions. Personal style is where identity and aspiration meet, one outfit at a time.</p>"
+          }
+        },
+        "generation": {
+          "type": "text",
+          "settings": {
+            "heading": "A Pakistani Western Wear Brand for a New Generation",
+            "anchor": "",
+            "body": "<p>Khuwabb offers women's Western wear for young Pakistani women, especially Gen-Z, who move between university, work, travel and weekends and want a wardrobe that keeps up.</p><p>Our focus is <a href=\"/collections/trousers\">women's wide-leg trousers</a> in soft cotton rib and cotton terry, including striped styles, cargo trousers and joggers. Alongside them you will find <a href=\"/collections/co-ord-set\">co-ord sets</a>, <a href=\"/collections/dresses\">maxi dresses</a> and <a href=\"/collections/jackets\">winter jackets</a>, from puffers and cropped hooded jackets to shackets. You can browse everything in <a href=\"/collections/all\">all products</a>.</p>"
+          }
+        },
+        "value": {
+          "type": "text",
+          "settings": {
+            "heading": "Our Commitment to Fashion and Value",
+            "anchor": "",
+            "body": "<p>Khuwabb is a brand of Misbah Industries, and we want to be clear about where our clothes come from. Many of our pieces are export factory leftovers: surplus garments originally produced for export orders, which we offer to customers in Pakistan at accessible prices.</p><p>This lets you wear well-made Western clothing without export-market price tags, and it gives good garments a wardrobe instead of a warehouse. Because they come from surplus production, some styles are available only in limited quantities.</p>"
+          }
+        },
+        "wear": {
+          "type": "text",
+          "settings": {
+            "heading": "Wear Your Dreams",
+            "anchor": "",
+            "body": "<p>Wear Your Dreams is our tagline and the idea behind everything we do. A dream that stays in your head remains a dream; one you act on becomes part of your life. Getting dressed is a small, daily way to act on it, to wear the confidence, ease or boldness you are reaching for, starting today.</p>"
+          }
+        },
+        "wear_quote": {
+          "type": "quote",
+          "settings": {
+            "urdu": "خواب صرف دیکھنے کے لیے نہیں، جینے کے لیے بھی ہوتے ہیں۔",
+            "english": "Dreams are not only meant to be seen. They are meant to be lived."
+          }
+        },
+        "pakistan": {
+          "type": "text",
+          "settings": {
+            "heading": "From Lahore to All of Pakistan",
+            "anchor": "",
+            "body": "<p>Khuwabb was born in Lahore and sells online at <a href=\"/\">khuwabb.com</a>. We deliver nationwide across Pakistan, with cash on delivery so you pay when your order arrives.</p><p>If the size or colour is not right, you can exchange a piece within 7 days. Our <a href=\"/pages/exchange\">exchange policy</a> explains how. For questions about sizing, an order or an exchange, <a href=\"/pages/contact\">contact us</a> or email <a href=\"mailto:khuwabb@gmail.com\">khuwabb@gmail.com</a>.</p>"
+          }
+        },
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the meaning of Khuwabb in Urdu?",
+            "answer": "<p>Khuwabb comes from the Urdu word خواب (khwaab), which means dream: both a dream seen in sleep and a hope or vision for the future. Khuwabb is the spelling used by our Pakistani clothing brand.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "What does Khwab mean in English?",
+            "answer": "<p>Khwab, also written Khwaab or Khawab, means dream in English. Like the English word, it can describe a dream while sleeping or an ambition you hope to achieve.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the Khuwabb clothing brand?",
+            "answer": "<p>Khuwabb is a Pakistani women's Western wear brand from Lahore. It sells wide-leg trousers, co-ord sets, maxi dresses and winter jackets online at khuwabb.com, with delivery across Pakistan.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Why is the clothing brand named Khuwabb?",
+            "answer": "<p>The brand is named after خواب, the Urdu word for dream, because we believe what you wear should reflect who you are and who you hope to become. Our tagline, Wear Your Dreams, comes from the same idea.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "What is the difference between Khwab and Khuwabb?",
+            "answer": "<p>Khwab is a common Roman Urdu spelling of the word خواب, meaning dream. Khuwabb is the distinctive spelling of our fashion brand, inspired by that word. Khwab usually refers to the word itself; Khuwabb refers to the brand.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "question": "Is Khuwabb a Pakistani clothing brand?",
+            "answer": "<p>Yes. Khuwabb was born in Lahore, Pakistan, and is a brand of Misbah Industries. It sells women's Western wear to customers across Pakistan.</p>"
+          }
+        },
+        "faq_7": {
+          "type": "faq",
+          "settings": {
+            "question": "Where can I buy Khuwabb clothing?",
+            "answer": "<p>Khuwabb clothing is sold online at <a href=\"/collections/all\">khuwabb.com</a>, with nationwide delivery, cash on delivery and a 7-day exchange.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "meaning",
+        "dream",
+        "everyday",
+        "generation",
+        "value",
+        "wear",
+        "wear_quote",
+        "pakistan",
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_7"
+      ],
+      "settings": {
+        "heading": "Khuwabb (خواب) — More Than a Dream",
+        "intro": "<p>Khuwabb is a Pakistani women's Western wear brand born in Lahore, inspired by the Urdu word خواب, meaning dream. Commonly written as Khwab, Khwaab or Khawab in Roman Urdu, the word represents both the dreams we experience while sleeping and the hopes and aspirations that shape our lives. At Khuwabb, we translate this philosophy into contemporary fashion, individuality and everyday self-expression.</p>",
+        "image_alt": "A woman in black wide-leg trousers and a fitted black top standing in a sunlit archway",
+        "faq_heading": "Frequently Asked Questions"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,231 @@
+{%- comment -%}
+  About page (/pages/about-us), SEO/entity page. Reuses the generic Shopify-pages visual
+  language (sections/main-page.liquid + assets/section-shopify-pages.css: .page-width.sp,
+  .sp__narrow, .sp__title, .sp-rte) with editorial additions in assets/section-about.css.
+  Content/blocks/ids are defined by templates/page.about.json (owned by the main session).
+
+  Urdu handling: خواب and خواب دیکھنا are wrapped in <span lang="ur"> so they render in a
+  Nastaliq-capable font (no new webfont) and get correct bidi isolation. The phrase
+  "خواب دیکھنا" is wrapped first so the later single-word replace does not double-wrap it.
+{%- endcomment -%}
+{{ 'section-shopify-pages.css' | asset_url | stylesheet_tag }}
+{{ 'section-about.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign khuwabb_phrase = 'خواب دیکھنا'
+  assign khuwabb_word = 'خواب'
+  assign khuwabb_phrase_wrapped = '<span lang="ur">' | append: khuwabb_phrase | append: '</span>'
+  assign khuwabb_word_wrapped = '<span lang="ur">' | append: khuwabb_word | append: '</span>'
+-%}
+
+{%- capture about_heading -%}{{ section.settings.heading | escape }}{%- endcapture -%}
+{%- assign about_heading = about_heading | replace: khuwabb_phrase, khuwabb_phrase_wrapped | replace: khuwabb_word, khuwabb_word_wrapped -%}
+
+{%- assign about_intro = section.settings.intro | replace: khuwabb_phrase, khuwabb_phrase_wrapped | replace: khuwabb_word, khuwabb_word_wrapped -%}
+
+{%- capture about_faq_heading -%}{{ section.settings.faq_heading | escape }}{%- endcapture -%}
+{%- assign about_faq_heading = about_faq_heading | replace: khuwabb_phrase, khuwabb_phrase_wrapped | replace: khuwabb_word, khuwabb_word_wrapped -%}
+
+<article class="page-width sp about" data-section="about">
+  <div class="sp__narrow">
+    <header class="about__head">
+      <h1 class="sp__title" data-appear="rise">{{ about_heading }}</h1>
+      {%- if about_intro != blank -%}
+        <div class="about__intro">{{ about_intro }}</div>
+      {%- endif -%}
+    </header>
+
+    <figure class="about__media">
+      {%- if section.settings.image != blank -%}
+        {%- assign about_image_alt = section.settings.image_alt | escape -%}
+        {{
+          section.settings.image
+          | image_url: width: 1672
+          | image_tag:
+            widths: '640, 960, 1280, 1672',
+            sizes: '(min-width: 810px) 720px, calc(100vw - 32px)',
+            loading: 'lazy',
+            decoding: 'async',
+            alt: about_image_alt,
+            class: 'about__photo'
+        }}
+      {%- else -%}
+        <img
+          class="about__photo"
+          src="{{ 'wear-the-dream-1672w.webp' | asset_url }}"
+          srcset="{{ 'wear-the-dream-640w.webp' | asset_url }} 640w, {{ 'wear-the-dream-960w.webp' | asset_url }} 960w, {{ 'wear-the-dream-1280w.webp' | asset_url }} 1280w, {{ 'wear-the-dream-1672w.webp' | asset_url }} 1672w"
+          sizes="(min-width: 810px) 720px, calc(100vw - 32px)"
+          width="1672"
+          height="941"
+          alt="{{ section.settings.image_alt | escape }}"
+          loading="lazy"
+          decoding="async"
+        >
+      {%- endif -%}
+    </figure>
+
+    {%- liquid
+      assign faq_open = false
+    -%}
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+
+        {%- when 'text' -%}
+          {%- if faq_open -%}
+            {%- liquid
+              echo '</section>'
+              assign faq_open = false
+            -%}
+          {%- endif -%}
+          {%- liquid
+            assign block_heading_id = 'AboutHeading-' | append: block.id
+            capture block_heading
+              echo block.settings.heading | escape
+            endcapture
+            assign block_heading = block_heading | replace: khuwabb_phrase, khuwabb_phrase_wrapped | replace: khuwabb_word, khuwabb_word_wrapped
+            assign block_body = block.settings.body | replace: khuwabb_phrase, khuwabb_phrase_wrapped | replace: khuwabb_word, khuwabb_word_wrapped
+          -%}
+          <section
+            class="about__block"
+            {% if block.settings.anchor != blank %}id="{{ block.settings.anchor }}"{% endif %}
+            aria-labelledby="{{ block_heading_id }}"
+            {{ block.shopify_attributes }}
+          >
+            <h2 class="about__h2" id="{{ block_heading_id }}">{{ block_heading }}</h2>
+            <div class="sp-rte about__body">{{ block_body }}</div>
+          </section>
+
+        {%- when 'quote' -%}
+          {%- if faq_open -%}
+            {%- liquid
+              echo '</section>'
+              assign faq_open = false
+            -%}
+          {%- endif -%}
+          <figure class="about__quote" {{ block.shopify_attributes }}>
+            <blockquote>
+              <p lang="ur" dir="rtl">{{ block.settings.urdu | escape }}</p>
+            </blockquote>
+            <figcaption>{{ block.settings.english | escape }}</figcaption>
+          </figure>
+
+        {%- when 'faq' -%}
+          {%- unless faq_open -%}
+            {%- liquid
+              echo '<section class="about__faq" aria-labelledby="AboutFaqHeading"><h2 id="AboutFaqHeading">'
+              echo about_faq_heading
+              echo '</h2>'
+              assign faq_open = true
+            -%}
+          {%- endunless -%}
+          {%- liquid
+            assign faq_q = block.settings.question | escape | replace: khuwabb_phrase, khuwabb_phrase_wrapped | replace: khuwabb_word, khuwabb_word_wrapped
+            assign faq_a = block.settings.answer | replace: khuwabb_phrase, khuwabb_phrase_wrapped | replace: khuwabb_word, khuwabb_word_wrapped
+          -%}
+          <div class="about__qa" {{ block.shopify_attributes }}>
+            <h3 class="about__q">{{ faq_q }}</h3>
+            <div class="sp-rte about__a">{{ faq_a }}</div>
+          </div>
+
+      {%- endcase -%}
+    {%- endfor -%}
+
+    {%- if faq_open -%}
+      {%- liquid echo '</section>' -%}
+    {%- endif -%}
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "About",
+  "tag": "div",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Intro"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image alt text"
+    },
+    {
+      "type": "text",
+      "id": "faq_heading",
+      "label": "FAQ heading",
+      "default": "Frequently Asked Questions"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "text",
+          "id": "anchor",
+          "label": "Anchor id",
+          "info": "Optional. Used for in-page links."
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "Body"
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "name": "Quote",
+      "settings": [
+        {
+          "type": "text",
+          "id": "urdu",
+          "label": "Urdu line"
+        },
+        {
+          "type": "text",
+          "id": "english",
+          "label": "English line"
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "FAQ",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

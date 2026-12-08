@@ -50,6 +50,9 @@
             {%- for link in menu.links -%}
               {%- comment -%} Column 3 (Khuwabb) is plain text: the menu supplies the lines, not links. {%- endcomment -%}
               {%- if i == 3 -%}
+                {%- if forloop.first and pages['about-us'].published_at != blank -%}
+                  <p class="footer__link"><a href="{{ pages['about-us'].url }}">{{ 'footer.about' | t }}</a></p>
+                {%- endif -%}
                 <p class="footer__link">{{ link.title }}</p>
               {%- else -%}
                 {%- assign link_href = link.url -%}
@@ -75,6 +78,9 @@
                 <p class="footer__link"><a href="{{ exchange_href }}">{{ 'footer.exchange' | t }}</a></p>
                 <p class="footer__link"><a href="mailto:{{ email }}">{{ email }}</a></p>
               {%- else -%}
+                {%- if pages['about-us'].published_at != blank -%}
+                  <p class="footer__link"><a href="{{ pages['about-us'].url }}">{{ 'footer.about' | t }}</a></p>
+                {%- endif -%}
                 <p class="footer__link">{{ 'footer.born_in_lahore' | t }}</p>
                 <p class="footer__link">{{ 'footer.delivery' | t }}</p>
                 <p class="footer__link">{{ 'footer.cash_on_delivery' | t }}</p>
