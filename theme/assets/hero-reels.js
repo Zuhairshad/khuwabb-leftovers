@@ -279,6 +279,25 @@
         })
         return out
       }
+      // Same pieces as lookNow(), plus the photo actually on screen right now (for the look
+      // chooser modal) - read from the DOM rather than the JSON payload, since most pieces never
+      // carry a src/srcset in the JSON (loadImg already rendered them; see the note above it).
+      function lookNowWithImages() {
+        var out = []
+        ROWS.forEach(function (r) {
+          var idx = current[r]
+          var p = pieces[r][idx]
+          if (!p) return
+          var node = pieceEls[r][idx]
+          var img = node && node.querySelector('img')
+          var image = null
+          if (img && img.getAttribute('src')) {
+            image = { src: img.currentSrc || img.getAttribute('src'), srcset: img.getAttribute('srcset') || '', alt: img.getAttribute('alt') || p.name }
+          }
+          out.push(Object.assign({}, p, { image: image }))
+        })
+        return out
+      }
       function ui() {
         // name tags: shown when the row is settled
         ROWS.forEach(function (row) {
@@ -697,7 +716,7 @@
         e.preventDefault()
         if (chooser) return
         chooser = document.createElement('look-chooser')
-        chooser.setup({ look: lookNow(), products: products, strings: strings, onClose: closeToCta, removeOnly: closeChooser, focusOpener: function () { if (ctaEl) ctaEl.focus({ preventScroll: true }) } })
+        chooser.setup({ look: lookNowWithImages(), products: products, strings: strings, onClose: closeToCta, removeOnly: closeChooser, focusOpener: function () { if (ctaEl) ctaEl.focus({ preventScroll: true }) } })
         el.appendChild(chooser)
         // Keyboard: Escape closes and returns focus to the CTA; on open focus moves to the first
         // select (the colour select, always visible) so keyboard users land on the first control.
@@ -799,7 +818,7 @@
         var p = opts.products[handle]
         if (!p) return
         var has = p.colours.some(function (c) { return c.name === colour })
-        items.push({ p: p, colour: has ? colour : p.colours[0] ? p.colours[0].name : '', size: '' })
+        items.push({ p: p, colour: has ? colour : p.colours[0] ? p.colours[0].name : '', size: '', image: piece.image || null })
       })
 
       var variantFor = function (p, colour, size) {
@@ -837,12 +856,42 @@
         var p = it.p
         var row = document.createElement('div')
         row.className = 'hero-reels__chooser-row'
-        var link = document.createElement('a')
-        link.className = 'hero-reels__chooser-name'
-        link.appendChild(document.createTextNode(p.title))
-        var priceEl = document.createElement('span')
-        priceEl.textContent = formatMoney(p.price)
-        link.appendChild(priceEl)
+
+        // Photo + name + price (with compare-at when the piece is on sale). Theme addition: the
+        // modal only ever showed text before; a shopper landing here should see what they're adding.
+        var media = document.createElement('div')
+        media.className = 'hero-reels__chooser-media'
+        var img = document.createElement('img')
+        img.className = 'hero-reels__chooser-img'
+        img.alt = ''
+        img.loading = 'lazy'
+        img.decoding = 'async'
+        if (it.image && it.image.src) {
+          img.src = it.image.src
+          if (it.image.srcset) img.srcset = it.image.srcset
+          img.alt = it.image.alt || p.title
+        }
+        var info = document.createElement('div')
+        info.className = 'hero-reels__chooser-info'
+        var nameEl = document.createElement('p')
+        nameEl.className = 'hero-reels__chooser-name'
+        nameEl.textContent = p.title
+        var priceEl = document.createElement('p')
+        priceEl.className = 'hero-reels__chooser-price'
+        if (typeof p.compareAt === 'number' && p.compareAt > p.price) {
+          var original = document.createElement('s')
+          original.className = 'hero-reels__chooser-price-original'
+          var originalText = formatMoney(p.compareAt)
+          original.setAttribute('aria-label', 'Original price ' + originalText)
+          original.textContent = originalText
+          priceEl.appendChild(original)
+        }
+        priceEl.appendChild(document.createTextNode(formatMoney(p.price)))
+        info.appendChild(nameEl)
+        info.appendChild(priceEl)
+        media.appendChild(img)
+        media.appendChild(info)
+
         var picks = document.createElement('div')
         picks.className = 'hero-reels__chooser-picks'
 
@@ -865,6 +914,7 @@
         var sizeOpts = p.sizes.map(function (s) {
           var o = document.createElement('option')
           o.value = s
+          o.dataset.label = s
           o.textContent = s
           sizeSel.appendChild(o)
           return o
@@ -878,8 +928,18 @@
 
         picks.appendChild(colourSel)
         picks.appendChild(sizeSel)
-        row.appendChild(link)
+
+        // Explicit link to the product page (kept apart from the colour/size pickers above, which
+        // stay the purchase path): sold-out sizes here, or a colour/fit this shopper doesn't want,
+        // land on the full product page instead of a dead end.
+        var viewLink = document.createElement('a')
+        viewLink.className = 'hero-reels__chooser-view'
+        viewLink.textContent = strings.viewProduct || 'View product'
+        viewLink.setAttribute('aria-label', (strings.viewProduct || 'View product') + ' – ' + p.title)
+
+        row.appendChild(media)
         row.appendChild(picks)
+        row.appendChild(viewLink)
         self.appendChild(row)
         colourSel.addEventListener('change', function () {
           it.colour = colourSel.value
@@ -889,7 +949,7 @@
           it.size = sizeSel.value
           update()
         })
-        return { it: it, link: link, sizeOpts: sizeOpts }
+        return { it: it, viewLink: viewLink, sizeOpts: sizeOpts }
       })
 
       var add = document.createElement('button')
@@ -907,9 +967,13 @@
       function update() {
         rowRefs.forEach(function (r) {
           var p = r.it.p
-          r.link.href = p.url + '?colour=' + encodeURIComponent(r.it.colour)
+          r.viewLink.href = p.url + '?colour=' + encodeURIComponent(r.it.colour)
           r.sizeOpts.forEach(function (o) {
-            o.disabled = !canOrder(p, r.it.colour, o.value)
+            var out = !canOrder(p, r.it.colour, o.value)
+            o.disabled = out
+            // Struck through via CSS (option:disabled) plus a relabel, so sold-out sizes read as
+            // sold out even without colour (greyed/disabled) as the only signal.
+            o.textContent = out ? o.dataset.label + ' – ' + (strings.soldOut || 'Sold out') : o.dataset.label
           })
         })
         var ready =

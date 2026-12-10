@@ -225,12 +225,23 @@
           if hr_sopt
             assign hr_si = hr_sopt.position | minus: 1
           endif
+          comment
+            Compare-at for the modal's price display: product.compare_at_price_min (no variant loop,
+            keeps Liquid complexity down) - blank unless it's actually above price_min, i.e. on sale.
+          endcomment
+          assign hr_compare_at = hr_p.compare_at_price_min
           capture hr_pj
             echo '{"title":'
             echo hr_p.title | json
             echo ',"url":'
             echo hr_p.url | json
-            echo ',"price":' | append: hr_p.price | append: ',"colours":['
+            echo ',"price":' | append: hr_p.price | append: ',"compareAt":'
+            if hr_compare_at != blank and hr_compare_at > hr_p.price_min
+              echo hr_compare_at
+            else
+              echo 'null'
+            endif
+            echo ',"colours":['
             for hr_cn in hr_names
               echo '{"name":'
               echo hr_cn | json
@@ -590,7 +601,7 @@
         {%- endif -%}
       </div>
       <div class="hero-reels__right">
-        <div class="hero-reels__total">
+        <div class="hero-reels__total" data-show-total="{{ section.settings.show_look_total }}">
           <span class="hero-reels__total-label">{{ section.settings.total_label }}</span>
           <span class="hero-reels__total-value"{% if hr_intro and hr_has_pieces %} style="opacity: 0.35;"{% endif %}>{% render 'price', price: hr_total %}</span>
         </div>
@@ -688,7 +699,8 @@
           "colourLabel": {{ 'reels.colour_label' | t: name: '[name]' | json }},
           "sizeLabel": {{ 'reels.size_label' | t: name: '[name]' | json }},
           "close": {{ 'accessibility.close' | t | json }},
-          "error": {{ 'bag.error' | t | json }}
+          "error": {{ 'bag.error' | t | json }},
+          "viewProduct": {{ section.settings.view_product_label | json }}
         }
       }
     </script>
@@ -879,6 +891,13 @@
       "default": "Shuffle"
     },
     {
+      "type": "checkbox",
+      "id": "show_look_total",
+      "label": "Show combined look total",
+      "info": "Off by default: the pieces are added to the bag separately, not as a discounted bundle, so showing one combined price can read as a bundle deal that doesn't exist.",
+      "default": false
+    },
+    {
       "type": "text",
       "id": "total_label",
       "label": "Total label",
@@ -888,7 +907,13 @@
       "type": "text",
       "id": "cta_label",
       "label": "Add button",
-      "default": "Add the look"
+      "default": "View this look"
+    },
+    {
+      "type": "text",
+      "id": "view_product_label",
+      "label": "\"View product\" link (in the look chooser)",
+      "default": "View product"
     },
     {
       "type": "text",

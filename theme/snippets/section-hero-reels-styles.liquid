@@ -291,6 +291,13 @@
   line-height: 1.15;
 }
 
+/* Theme addition: settings.show_look_total off (default) hides this so there is no fake "bundle"
+   price. A data attribute, not a Liquid if/unless tag, so the section stays under the theme's
+   Liquid complexity budget; hero-reels.js never touches it, so JS can't re-show the total either. */
+.hero-reels__total[data-show-total="false"] {
+  display: none;
+}
+
 .hero-reels__total-label {
   font-size: 13px;
   opacity: 0.7;
@@ -362,24 +369,84 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.hero-reels__chooser-row:last-of-type {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Theme addition: piece photo + name/price, so the chooser shows what it's selling, not just text. */
+.hero-reels__chooser-media {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-reels__chooser-img {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: var(--paper);
+  object-fit: contain;
+}
+
+.hero-reels__chooser-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .hero-reels__chooser-name {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
+  margin: 0;
   font-size: 14px;
   font-weight: 500;
 }
 
-.hero-reels__chooser-name span {
-  flex: none;
-  opacity: 0.7;
+.hero-reels__chooser-price {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-reels__chooser-price-original {
+  opacity: 0.55;
+  text-decoration: line-through;
 }
 
 .hero-reels__chooser-picks {
   display: flex;
   gap: 8px;
+}
+
+/* Sold-out sizes: struck through AND relabelled (not colour alone - see hero-reels.js update()). */
+.hero-reels__chooser-picks select option:disabled {
+  text-decoration: line-through;
+  color: #8a8a8a;
+}
+
+/* Theme addition: explicit link to the product page, kept distinct from the per-piece selects.
+   min-height 44px keeps the tap target touch-friendly on phones. */
+.hero-reels__chooser-view {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 4px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .hero-reels__chooser-picks select {
