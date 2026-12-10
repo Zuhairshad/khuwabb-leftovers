@@ -266,14 +266,71 @@ html[data-intro-playing] .site-header {
     padding: 6px 6px 6px 20px;
   }
 
-  .site-header__links,
-  .site-header__search {
+  .site-header__links {
     display: none;
   }
 
   .site-header__menu {
     display: block;
   }
+}
+
+/*
+ * Theme addition: the search icon stays visible in the mobile header too
+ * (desktop CSS above only hides .site-header__links, not .site-header__search
+ * any more), so phone shoppers don't have to open the drawer to search.
+ * Tightened actions gap on narrow phones keeps logo / bag / menu from crowding.
+ */
+@media (max-width: 480px) {
+  .site-header__actions {
+    gap: 6px;
+  }
+}
+
+/*
+ * Theme addition: nested menu links (link.links), drawer-only. Always
+ * visible under their parent (no accordion), so every top-level link stays
+ * one tap away while children are still reachable without a second step.
+ */
+.site-header__drawer-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.site-header__drawer-sublist {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 18px;
+  margin: 2px 0 4px;
+}
+
+.site-header__drawer-inner .site-header__drawer-sublink {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 22px;
+  letter-spacing: normal;
+  color: var(--ink-62);
+}
+
+/* Theme addition: optional extra drawer link (e.g. Lookbook), drawer-only, last. */
+.site-header__drawer-inner .site-header__drawer-extra {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(23, 20, 15, 0.08);
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 22px;
+  letter-spacing: normal;
+  color: var(--ink-62);
 }
 
 /* Nav.module.css:147-151 */

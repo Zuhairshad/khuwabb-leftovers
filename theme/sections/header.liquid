@@ -11,18 +11,43 @@
   assign logo = section.settings.logo
 -%}
 
-{%- capture nav_links -%}
+{%- comment -%}
+  Desktop nav: top-level links only. The theme has no dropdown styling
+  anywhere, so child links are NOT shown on desktop (kept minimal); they
+  are only rendered in the mobile drawer (see drawer_nav_links below).
+{%- endcomment -%}
+{%- capture desktop_nav_links -%}
   {%- if use_menu -%}
     {%- for link in menu.links -%}
-      <a href="{{ link.url }}">{{ link.title | escape }}</a>
+      <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
     {%- endfor -%}
-  {%- else -%}
-    <a href="{{ routes.all_products_collection_url }}">{{ 'nav.shop' | t }}</a>
-    <a href="{{ routes.collections_url }}/new-in">{{ 'nav.new_in' | t }}</a>
-    <a href="{{ routes.root_url }}#looks">{{ 'nav.lookbook' | t }}</a>
-    {%- if pages['about-us'].published_at != blank -%}
-      <a href="{{ pages['about-us'].url }}">{{ 'nav.about' | t }}</a>
-    {%- endif -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- comment -%}
+  Mobile drawer: every top-level link is a plain tappable link (no
+  accordion). Child links, if the menu has any, render as an always-visible
+  indented sub-list right under their parent, so a shopper never has to
+  guess which parent to expand. The optional "extra drawer link" (Lookbook)
+  renders last, drawer-only.
+{%- endcomment -%}
+{%- capture drawer_nav_links -%}
+  {%- if use_menu -%}
+    {%- for link in menu.links -%}
+      <div class="site-header__drawer-item">
+        <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+        {%- if link.links.size > 0 -%}
+          <div class="site-header__drawer-sublist">
+            {%- for child_link in link.links -%}
+              <a href="{{ child_link.url }}" class="site-header__drawer-sublink"{% if child_link.active %} aria-current="page"{% endif %}>{{ child_link.title | escape }}</a>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  {%- endif -%}
+  {%- if section.settings.extra_link_url != blank and section.settings.extra_link_text != blank -%}
+    <a href="{{ section.settings.extra_link_url }}" class="site-header__drawer-extra">{{ section.settings.extra_link_text | escape }}</a>
   {%- endif -%}
 {%- endcapture -%}
 
@@ -63,7 +88,7 @@
         </a>
 
         <nav class="site-header__links" aria-label="{{ 'accessibility.main_navigation' | t }}">
-          {{- nav_links -}}
+          {{- desktop_nav_links -}}
         </nav>
 
         <div class="site-header__actions">
@@ -92,7 +117,7 @@
       <nav class="site-header__drawer" id="SiteHeaderDrawer" aria-label="{{ 'accessibility.mobile_navigation' | t }}" inert>
         <div class="site-header__drawer-clip">
           <div class="site-header__drawer-inner" data-drawer-links>
-            {{- nav_links -}}
+            {{- drawer_nav_links -}}
           </div>
         </div>
       </nav>
@@ -130,13 +155,28 @@
       "id": "menu",
       "label": "Menu",
       "default": "main-menu",
-      "info": "Falls back to Shop, New in, Lookbook and About if the menu is empty."
+      "info": "Source of truth for the header nav and mobile drawer. Child links (if any) show only in the mobile drawer, indented under their parent."
     },
     {
       "type": "checkbox",
       "id": "show_search",
       "label": "Show search icon",
+      "info": "Shown in the header on phone as well as desktop.",
       "default": true
+    },
+    {
+      "type": "text",
+      "id": "extra_link_text",
+      "label": "Extra drawer link text",
+      "info": "Shown as one extra link at the bottom of the mobile drawer only. Leave either field blank to hide it.",
+      "default": "Lookbook"
+    },
+    {
+      "type": "text",
+      "id": "extra_link_url",
+      "label": "Extra drawer link URL",
+      "info": "A path, e.g. /#looks or /pages/lookbook. Not a url picker because it needs to default to an in-page anchor.",
+      "default": "/#looks"
     },
     {
       "type": "range",
