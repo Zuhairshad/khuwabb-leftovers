@@ -97,19 +97,29 @@
 
 @media (max-width: 809.98px) {
   .collection-intro {
-    gap: 28px;
-    padding: 104px 16px 40px;
+    /* Tightened from 28px/104-16-40 so the first product row clears the fold at 390x844
+       (see docs math in the PR/report: header 96px + intro ~423px compact, ~203px hidden). */
+    gap: 20px;
+    padding: 104px 16px 24px;
   }
 
   .collection-intro__photo {
-    height: 300px;
+    /* "Compact" (default) mobile_image setting: capped height, still visible. */
+    height: 200px;
     border-radius: 160px 160px 24px 24px;
+  }
+
+  /* "Hide" mobile_image setting: no photo on phones; desktop is untouched (rule is inside this
+     max-width: 809.98px query only). loading/fetchpriority are already relaxed in the liquid
+     (lazy/auto) when this is selected, so the hidden image doesn't compete for mobile LCP. */
+  .collection-intro__photo--hide {
+    display: none;
   }
 
   .collection-intro__heading {
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
+    gap: 12px;
   }
 
   .collection-intro__title-wrap {
@@ -124,6 +134,12 @@
 
   .collection-intro__note {
     font-size: 17px;
+    /* Clamp to one line on mobile so the title + note + first product row fit above the fold. */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+    overflow: hidden;
   }
 }
 

@@ -6,11 +6,18 @@
     assign nh_title = collection.title
   endif
   assign nh_sizes = '(max-width: 809px) calc(100vw - 32px), 360px'
+  assign nh_mobile_image = section.settings.mobile_image | default: 'compact'
+  assign nh_loading = 'eager'
+  assign nh_fetchpriority = 'high'
+  if nh_mobile_image == 'hide'
+    assign nh_loading = 'lazy'
+    assign nh_fetchpriority = 'auto'
+  endif
 -%}
 
 <section class="new-in new-in--header" data-section="new-in-page">
   <div class="new-in__header">
-    <div class="new-in__photo">
+    <div class="new-in__photo new-in__photo--{{ nh_mobile_image }}">
       {%- if section.settings.image != blank -%}
         {{
           section.settings.image
@@ -19,8 +26,8 @@
             widths: '400, 819',
             sizes: nh_sizes,
             alt: section.settings.image_alt,
-            loading: 'eager',
-            fetchpriority: 'high'
+            loading: nh_loading,
+            fetchpriority: nh_fetchpriority
         }}
       {%- else -%}
         <img
@@ -30,7 +37,8 @@
           width="819"
           height="1024"
           alt="{{ section.settings.image_alt | escape }}"
-          fetchpriority="high"
+          loading="{{ nh_loading }}"
+          fetchpriority="{{ nh_fetchpriority }}"
         >
       {%- endif -%}
     </div>
@@ -52,7 +60,18 @@
     { "type": "text", "id": "title", "label": "Title", "info": "Leave blank to use the collection title." },
     { "type": "textarea", "id": "text", "label": "Text", "default": "Just dropped: fresh, easy co-ords and statement fits. New drops every week." },
     { "type": "image_picker", "id": "image", "label": "Photo", "info": "Blank: the built-in photo." },
-    { "type": "text", "id": "image_alt", "label": "Photo description", "default": "Khuwabb olive hooded cropped puffer jacket with the cream high-waist wide-leg jogger", "info": "Describes the built-in photo. Leave blank if you pick a decorative photo." }
+    { "type": "text", "id": "image_alt", "label": "Photo description", "default": "Khuwabb olive hooded cropped puffer jacket with the cream high-waist wide-leg jogger", "info": "Describes the built-in photo. Leave blank if you pick a decorative photo." },
+    {
+      "type": "select",
+      "id": "mobile_image",
+      "label": "Mobile image",
+      "info": "Controls the photo on phones only; desktop is unaffected.",
+      "options": [
+        { "value": "compact", "label": "Compact" },
+        { "value": "hide", "label": "Hide" }
+      ],
+      "default": "compact"
+    }
   ],
   "presets": [{ "name": "New in header" }]
 }

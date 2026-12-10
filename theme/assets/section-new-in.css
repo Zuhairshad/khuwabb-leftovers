@@ -183,23 +183,37 @@ a.new-in__page:hover {
   }
 
   .new-in--grid {
-    padding: 44px 16px 96px;
+    /* Tightened from 44px top so hangers clear the fold at 390x844 (see report math). */
+    padding: 24px 16px 96px;
   }
 
   .new-in__header {
     flex-direction: column;
     align-items: flex-start;
-    gap: 28px;
+    /* Tightened from 28px. */
+    gap: 16px;
   }
 
   .new-in__photo {
     width: 100%;
-    height: 380px;
+    /* "Compact" (default) mobile_image setting: capped height, still visible. */
+    height: 190px;
+  }
+
+  /* "Hide" mobile_image setting: no photo on phones; desktop is untouched (rule is inside this
+     max-width: 809.98px query only). loading/fetchpriority are already relaxed in the liquid
+     (lazy/auto) when this is selected, so the hidden image doesn't compete for mobile LCP. */
+  .new-in__photo--hide {
+    display: none;
   }
 
   .new-in__title {
     flex: none;
     width: 100%;
+    /* Tightened from the base rule's gap: 20px / padding: 0 0 12px — the grid section's own
+       top padding already provides spacing below. */
+    gap: 10px;
+    padding: 0;
   }
 
   .new-in__h1 {
@@ -208,6 +222,12 @@ a.new-in__page:hover {
 
   .new-in__text {
     font-size: 17px;
+    /* Clamp to one line on mobile so the title + text + first hanger row fit above the fold. */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+    overflow: hidden;
   }
 
   .new-in__grid {
