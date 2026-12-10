@@ -14,7 +14,22 @@
       "settings": {
         "show_thumbs": true,
         "restock_note": "This colour is sold out right now. Message {email} to ask about a restock."
-      }
+      },
+      "blocks": {
+        "delivery_info": {
+          "type": "delivery_info",
+          "settings": {
+            "line_1": "Rs 250 delivery anywhere in Pakistan · Cash on delivery",
+            "line_2": "Arrives in 5–7 working days · 7-day size/colour exchange",
+            "link_label": "Delivery & exchange details",
+            "link_url": "/policies/shipping-policy",
+            "show_icon": true
+          }
+        }
+      },
+      "block_order": [
+        "delivery_info"
+      ]
     },
     "related-products": {
       "type": "related-products",

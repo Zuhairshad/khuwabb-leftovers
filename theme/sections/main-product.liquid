@@ -166,6 +166,12 @@
       <h1 class="product__name">{{ product.title }}</h1>
       <p class="product__price">{% render 'product-price', price: product.price, compare_at: mp_compare_at %}</p>
 
+      {%- for mp_block in section.blocks -%}
+        {%- if mp_block.type == 'delivery_info' -%}
+          {%- render 'delivery-info', block: mp_block -%}
+        {%- endif -%}
+      {%- endfor -%}
+
       {%- if mp_color_opt -%}
         <fieldset class="product__group">
           <legend>{{ 'product.colour' | t }} <b data-colour-label>{{ mp_colour }}</b></legend>
@@ -356,6 +362,46 @@
       "label": "Sold-out colour note",
       "info": "{email} becomes a mailto link to the contact email in Theme settings.",
       "default": "This colour is sold out right now. Message {email} to ask about a restock."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "delivery_info",
+      "name": "Delivery info",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "line_1",
+          "label": "Line 1",
+          "default": "Rs 250 delivery anywhere in Pakistan · Cash on delivery"
+        },
+        {
+          "type": "text",
+          "id": "line_2",
+          "label": "Line 2",
+          "default": "Arrives in 5–7 working days · 7-day size/colour exchange"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": "Delivery & exchange details"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link URL",
+          "info": "Leave blank to use the store's shipping policy page.",
+          "default": "/policies/shipping-policy"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_icon",
+          "label": "Show icon",
+          "default": true
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,37 @@
+{%- comment -%}
+  Delivery info block for main-product.liquid.
+  Usage: {% render 'delivery-info', block: block %}
+  Renders two quiet text lines plus a policy link directly under the price,
+  using the section's "delivery_info" block settings (line_1, line_2,
+  link_label, link_url, show_icon). Falls back to shop.shipping_policy.url
+  when the merchant leaves link_url blank.
+{%- endcomment -%}
+{%- liquid
+  assign di_line_1 = block.settings.line_1
+  assign di_line_2 = block.settings.line_2
+  assign di_link_label = block.settings.link_label
+  assign di_link_url = block.settings.link_url
+  if di_link_url == blank
+    assign di_link_url = shop.shipping_policy.url
+  endif
+  assign di_show_icon = block.settings.show_icon
+-%}
+{%- if di_line_1 != blank or di_line_2 != blank or di_link_label != blank -%}
+  <div class="product__delivery" {{ block.shopify_attributes }}>
+    {%- if di_show_icon -%}
+      <svg class="product__delivery-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+        <path d="M2.5 6.5h11v8h-11z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M13.5 10h3.2l2.8 2.8v1.7h-6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <circle cx="6" cy="16.3" r="1.5" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="16.5" cy="16.3" r="1.5" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+    {%- endif -%}
+    <div class="product__delivery-text">
+      {%- if di_line_1 != blank -%}<p class="product__delivery-line">{{ di_line_1 }}</p>{%- endif -%}
+      {%- if di_line_2 != blank -%}<p class="product__delivery-line">{{ di_line_2 }}</p>{%- endif -%}
+      {%- if di_link_label != blank and di_link_url != blank -%}
+        <a class="product__delivery-link" href="{{ di_link_url }}">{{ di_link_label }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}

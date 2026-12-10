@@ -111,6 +111,45 @@ product-form {
   font-weight: 500;
 }
 
+/* Delivery info block (schema "delivery_info"): quiet secondary text matching .product__note / .product__category tokens. */
+.product__delivery {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: -8px;
+}
+
+.product__delivery-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--ink-62);
+}
+
+.product__delivery-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.product__delivery-line {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-62);
+}
+
+.product__delivery-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-62);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .product__group {
   border: 0;
   margin: 0;
