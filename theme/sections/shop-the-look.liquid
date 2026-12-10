@@ -5,20 +5,33 @@
     only the card itself and its photo use overflow: clip, as in the source.
   - Photo: block `image` when set, else the theme-asset fallback chosen by `fallback_image` (400/640/960w WebPs).
   - Piece rows come from product_1..3 + colour_1..3; slots whose product is blank are skipped.
-  - Total = sum of product.price, shown only when no slot has a colour but a missing product, and at least one piece exists.
+  - Total = sum of product.price. Shown only when `show_look_total` is on, no slot has a colour but a missing
+    product, and at least one piece exists. Off by default: shoppers were reading the combined figure as a
+    bundle price they could buy in one tap, which this section has never supported.
   - The source's data-look slug is not a setting here: data-look carries block.id.
+
+  UX fix (Dec 2026): the old single CTA (setting id kept as `cta_label`, née "Shop all") sent every shopper to
+  /collections/all regardless of which look they clicked, which read as a broken/irrelevant link. It is now
+  "View this look" by default and opens an in-page modal (assets/shop-the-look.js, <dialog>) with this look's
+  own pieces: image, price, available sizes and a "View product" link per piece. No bundle add-to-bag here —
+  that per-piece-add is out of scope; "Add the look" with a real bundle add exists only in the Hero reels
+  chooser (sections/hero-reels.liquid, a different, not-owned section) and is untouched.
+  cta_link still exists (unchanged id) and now serves only as the no-JS fallback href for that button.
 {%- endcomment -%}
 {{ 'component-section-heading.css' | asset_url | stylesheet_tag }}
 {{ 'component-arrow-button.css' | asset_url | stylesheet_tag }}
 {{ 'component-product-price.css' | asset_url | stylesheet_tag }}
 {{ 'section-shop-the-look.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'shop-the-look.js' | asset_url }}" defer></script>
 
 {%- liquid
   assign stl_sizes = '(max-width: 809px) calc(100vw - 72px), (max-width: 1199px) 320px, 470px'
-  assign stl_cta = section.settings.cta_label | default: 'Shop all'
+  assign stl_button_label = section.settings.cta_label | default: 'View this look'
   assign stl_link = section.settings.cta_link | default: routes.all_products_collection_url
   assign stl_heading = section.settings.heading | default: 'Shop the look'
   assign stl_total_label = section.settings.total_label | default: 'The look'
+  assign stl_show_total = section.settings.show_look_total
+  assign stl_view_product_label = section.settings.view_product_label | default: 'View product'
 -%}
 
 <section id="looks" class="shop-the-look" data-section="looks">
@@ -145,9 +158,14 @@
               {%- endif -%}
             {%- endfor -%}
           </div>
+          {%- liquid
+            assign stl_button_attrs = 'data-open-look="' | append: block.id | append: '"'
+            assign stl_button_attrs = stl_button_attrs | append: ' aria-haspopup="dialog"'
+            assign stl_button_attrs = stl_button_attrs | append: ' aria-controls="look-modal-' | append: block.id | append: '"'
+          -%}
           <div class="shop-the-look__actions">
-            {% render 'arrow-button', href: stl_link, label: stl_cta %}
-            {%- if p_count > 0 and p_missing == false -%}
+            {% render 'arrow-button', href: stl_link, label: stl_button_label, attrs: stl_button_attrs %}
+            {%- if stl_show_total and p_count > 0 and p_missing == false -%}
               <p class="shop-the-look__total">{{ stl_total_label }} · {% render 'price', price: p_total %}</p>
             {%- endif -%}
           </div>
@@ -155,6 +173,122 @@
       </article>
     {%- endfor -%}
   </div>
+
+  <shop-the-look-looks class="shop-the-look__modals">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign b = block.settings
+        assign m_total = 0
+        assign m_count = 0
+        assign m_missing = false
+      -%}
+      <dialog class="shop-the-look__modal" id="look-modal-{{ block.id }}" data-look-modal="{{ block.id }}" aria-labelledby="look-modal-title-{{ block.id }}">
+        <div class="shop-the-look__modal-panel">
+          <div class="shop-the-look__modal-header">
+            <h3 class="shop-the-look__modal-title" id="look-modal-title-{{ block.id }}">{{ b.title }}</h3>
+            <button type="button" class="shop-the-look__modal-close" data-close aria-label="{{ 'accessibility.close' | t }}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 5L19 19M19 5L5 19"/></svg>
+            </button>
+          </div>
+          <div class="shop-the-look__modal-pieces">
+            {%- for n in (1..3) -%}
+              {%- liquid
+                case n
+                  when 1
+                    assign cur_p = b.product_1
+                    assign cur_c = b.colour_1
+                  when 2
+                    assign cur_p = b.product_2
+                    assign cur_c = b.colour_2
+                  else
+                    assign cur_p = b.product_3
+                    assign cur_c = b.colour_3
+                endcase
+              -%}
+              {%- if cur_p == blank and cur_c != blank -%}
+                {%- assign m_missing = true -%}
+              {%- endif -%}
+              {%- if cur_p -%}
+                {%- liquid
+                  assign m_count = m_count | plus: 1
+                  assign m_total = m_total | plus: cur_p.price
+                  assign piece_compare_at = nil
+                  for piece_v in cur_p.variants
+                    if piece_v.price == cur_p.price_min
+                      assign piece_compare_at = piece_v.compare_at_price
+                      break
+                    endif
+                  endfor
+                  assign size_opt = cur_p.options_by_name['Size']
+                  assign colour_opt = cur_p.options_by_name['Color']
+                  assign size_idx = -1
+                  assign colour_idx = -1
+                  if size_opt
+                    assign size_idx = size_opt.position | minus: 1
+                  endif
+                  if colour_opt
+                    assign colour_idx = colour_opt.position | minus: 1
+                  endif
+                -%}
+                <div class="shop-the-look__modal-piece">
+                  <div class="shop-the-look__modal-thumb">
+                    {%- render 'cutout-image',
+                      product: cur_p,
+                      colour: cur_c,
+                      view: 'front',
+                      widths: '120,240,360',
+                      sizes: '96px',
+                      loading: 'lazy',
+                      decorative: true
+                    -%}
+                  </div>
+                  <div class="shop-the-look__modal-info">
+                    <p class="shop-the-look__modal-name">{{ cur_p.title }}</p>
+                    {%- if cur_c != blank -%}
+                      <p class="shop-the-look__modal-colour">{{ cur_c }}</p>
+                    {%- endif -%}
+                    <p class="shop-the-look__modal-price">{% render 'product-price', price: cur_p.price, compare_at: piece_compare_at %}</p>
+                    {%- if size_opt -%}
+                      <ul class="shop-the-look__modal-sizes" aria-label="{{ 'product.size' | t }}">
+                        {%- for size_value in size_opt.values -%}
+                          {%- liquid
+                            assign size_available = false
+                            for piece_v in cur_p.variants
+                              assign v_size = piece_v.options[size_idx]
+                              if v_size == size_value
+                                if colour_idx >= 0 and cur_c != blank
+                                  assign v_colour = piece_v.options[colour_idx]
+                                  if v_colour == cur_c and piece_v.available
+                                    assign size_available = true
+                                  endif
+                                elsif piece_v.available
+                                  assign size_available = true
+                                endif
+                              endif
+                            endfor
+                          -%}
+                          <li class="shop-the-look__modal-size"{% unless size_available %} data-sold-out{% endunless %}>
+                            <span>{{ size_value }}</span>
+                            {%- unless size_available -%}
+                              <span class="visually-hidden"> ({{ 'product.sold_out' | t }})</span>
+                            {%- endunless -%}
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    {%- endif -%}
+                    <a href="{{ cur_p.url }}" class="shop-the-look__modal-link">{{ stl_view_product_label }}<span class="visually-hidden"> — {{ cur_p.title }}</span></a>
+                  </div>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          {%- if stl_show_total and m_count > 0 and m_missing == false -%}
+            <p class="shop-the-look__modal-total">{{ stl_total_label }} · {% render 'price', price: m_total %}</p>
+          {%- endif -%}
+        </div>
+      </dialog>
+    {%- endfor -%}
+  </shop-the-look-looks>
 </section>
 
 {% schema %}
@@ -163,9 +297,11 @@
   "class": "section-shop-the-look",
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "Shop the look" },
-    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Shop all" },
-    { "type": "url", "id": "cta_link", "label": "Button link", "default": "/collections/all" },
-    { "type": "text", "id": "total_label", "label": "Total label", "default": "The look" }
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "View this look", "info": "Opens an expanded view of this look's pieces (image, price, sizes, a link to each product). Used as the link text when JavaScript is unavailable." },
+    { "type": "url", "id": "cta_link", "label": "Button link (no-JavaScript fallback)", "default": "/collections/all", "info": "Only used if the shopper's browser can't run the modal's JavaScript." },
+    { "type": "text", "id": "total_label", "label": "Total label", "default": "The look", "info": "Only shown when \"Show combined look total\" below is on." },
+    { "type": "checkbox", "id": "show_look_total", "label": "Show combined look total", "default": false, "info": "Off by default: shoppers were reading the combined price as a one-tap bundle, which this section doesn't sell." },
+    { "type": "text", "id": "view_product_label", "label": "\"View product\" link label", "default": "View product" }
   ],
   "blocks": [
     {
